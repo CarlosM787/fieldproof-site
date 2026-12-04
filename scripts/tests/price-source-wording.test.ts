@@ -31,3 +31,10 @@ Deno.test('no page says every price comes only from the price list', () => {
   assert(en.includes("priced with the contractor's saved rates or amounts they enter"), 'JSON-LD');
   assert(read('../../es.html').includes('cada número sale de Mis Precios o de un importe que tú escribes'));
 });
+
+// Codex review U77-C-CODEX-20261204-01, index 402 (P3): the forgotten-cost checklist is priced only when a rate is saved.
+Deno.test('forgotten-cost checklist states the saved-rate condition (EN/ES)', () => {
+  assert(read('../../index.html').includes('priced from My Prices when you have a saved rate for it.'));
+  assert(!read('../../index.html').includes('priced from your book.'));
+  assert(read('../../es.html').includes('con tu tarifa de Mis Precios cuando ya la tienes guardada.'));
+});
