@@ -15,13 +15,13 @@ Deno.test('home EN/ES state the real price source', () => {
 // the tools hub and the guides. Feature lists ("Your own price list") and privacy/deletion data lists stay:
 // they describe what the app stores, not where every price comes from.
 Deno.test('no page says every price comes only from the price list', () => {
-  const files = ['../../index.html', '../../es.html', '../../tools/index.html',
+  const files = ['../../index.html', '../../es.html', '../../tools/index.html', '../../es/herramientas/index.html',
     '../../guides/how-to-estimate-a-paint-job.html', '../../guides/markup-vs-margin.html',
     '../../es/guias/como-estimar-pintura.html', '../../es/guias/markup-vs-margen.html'];
   const banned = [/Priced from (<b>)?your(<\/b>)? (own )?price list/i, /from the contractor's own price list/,
     /every number comes from YOUR price list/, /from your own cost book/, /from your own price list, and your customer/,
     /Con precio de tu lista de precios/, /cada número sale de TU lista de precios/, /de tu propia lista de precios\. Cada línea/,
-    /Every price comes from your own cost book/, /Cada precio sale de tu propia lista/];
+    /Every price comes from your own cost book/, /Cada precio sale de tu propia lista/, /con precios de tu propia lista/];
   for (const f of files) {
     const s = read(f);
     for (const re of banned) assert(!re.test(s), `${f}: ${re}`);
