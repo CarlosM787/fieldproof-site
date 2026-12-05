@@ -1,0 +1,43 @@
+Paint job estimate: one 12 × 12 ft room (worked example),,,,,
+"Example numbers, not market prices. Replace every yellow cell with your own measurements, your paint’s coverage and what you pay. Everything else recalculates.",,,,,
+,,,,,
+Measurements,,,,,
+Wall width (ft),12,,,,
+Wall height (ft),8,,,,
+How many walls,4,,,,
+Door width (ft),3,,,,
+Door height (ft),7,,,,
+How many doors,1,,,,
+Window width (ft),3,,,,
+Window height (ft),4,,,,
+How many windows,1,,,,
+Coats,2,,,,
+"Coverage, sq ft per gallon (from your paint’s label)",400,,,,
+Extra paint %,0,,,,
+,,,,,
+Paint you need,,,,,
+Wall area (sq ft),384,,,,
+"Doors and windows (sq ft, not painted)",33,,,,
+Paintable area (sq ft),351,,,,
+"Area to cover (sq ft, × coats)",702,,,,
+Gallons needed (rounded up to 0.01),1.76,,,,
+Gallons to buy (whole gallons),2,,,,
+,,,,,
+Job lines,,,,,
+Your labor rate ($/hour),55,,,Saved rate (My Prices),
+Item,Qty,Unit,Unit price,Where the price comes from,Line cost
+Wall paint,2,gal,45,Saved rate (My Prices),90
+"Prep: move furniture to the center, cover floors, tape, fill small nail holes",1.5,h,55,Saved rate (My Prices),82.5
+Cut in and roll all walls,5,h,55,Saved rate (My Prices),275
+"Cleanup: remove tape and drop cloths, broom-clean",1,h,55,Saved rate (My Prices),55
+"Supplies: tape, plastic, roller covers, patch",1,lot,28,Typed amount (one-off line),28
+,,,,,
+Price,,,,,
+Direct job cost,,,,,530.5
+Your markup on cost (%),,,,,25
+Markup amount,,,,,132.63
+Selling price,,,,,663.13
+"Gross margin (% of price, not net profit)",,,,,20.0006031999759%
+Sales tax % (only if your state taxes this work; else 0),,,,,0
+Sales tax,,,,,0
+Total for the customer,,,,,663.13

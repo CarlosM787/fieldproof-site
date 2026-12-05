@@ -1,0 +1,43 @@
+Estimado de pintura: un cuarto de 12 × 12 pies (ejemplo resuelto),,,,,
+"Números de ejemplo, no precios del mercado. Cambia cada celda amarilla por tus medidas, el rendimiento de tu pintura y lo que tú pagas. Todo lo demás se recalcula.",,,,,
+,,,,,
+Medidas,,,,,
+Ancho de pared (pies),12,,,,
+Alto de pared (pies),8,,,,
+Cuántas paredes,4,,,,
+Ancho de puerta (pies),3,,,,
+Alto de puerta (pies),7,,,,
+Cuántas puertas,1,,,,
+Ancho de ventana (pies),3,,,,
+Alto de ventana (pies),4,,,,
+Cuántas ventanas,1,,,,
+Manos (capas),2,,,,
+"Rendimiento, pies² por galón (de la etiqueta de tu pintura)",400,,,,
+% de pintura extra,0,,,,
+,,,,,
+Pintura que necesitas,,,,,
+Área de paredes (pies²),384,,,,
+"Puertas y ventanas (pies², no se pintan)",33,,,,
+Área a pintar (pies²),351,,,,
+"Área a cubrir (pies², × manos)",702,,,,
+Galones necesarios (redondeado hacia arriba a 0.01),1.76,,,,
+Galones a comprar (galones enteros),2,,,,
+,,,,,
+Partidas del trabajo,,,,,
+Tu tarifa de mano de obra ($/hora),55,,,Tarifa guardada (Mis Precios),
+Partida,Cant.,Unidad,Precio unitario,De dónde sale el precio,Costo
+Pintura para paredes,2,gal,45,Tarifa guardada (Mis Precios),90
+"Preparación: mover muebles al centro, cubrir pisos, encintar, rellenar agujeritos de clavo",1.5,h,55,Tarifa guardada (Mis Precios),82.5
+Recortar y pintar con rodillo todas las paredes,5,h,55,Tarifa guardada (Mis Precios),275
+"Limpieza: quitar cinta y plásticos, dejar barrido",1,h,55,Tarifa guardada (Mis Precios),55
+"Materiales: cinta, plástico, rodillos, masilla",1,lote,28,Importe escrito (partida única),28
+,,,,,
+Precio,,,,,
+Costo directo del trabajo,,,,,530.5
+Tu markup sobre el costo (%),,,,,25
+Monto del markup,,,,,132.63
+Precio de venta,,,,,663.13
+"Margen bruto (% del precio, no es ganancia neta)",,,,,20.0006031999759%
+"% de impuesto sobre ventas (solo si tu estado grava este trabajo; si no, 0)",,,,,0
+Impuesto sobre ventas,,,,,0
+Total para el cliente,,,,,663.13
