@@ -120,3 +120,13 @@ Deno.test('demo video file = approved TE5 Reel v6 (sha256 pinned), poster presen
   assert(bytes.length < 1_000_000, 'under 1 MB');
   assert(Deno.statSync(new URL('../../assets/video/te5-poster.png', import.meta.url)).size < 200_000);
 });
+
+// Advisor 292 add. 6: privacy names the phone choice in its own words (EN + ES); no new launch-day promise.
+Deno.test('privacy explains the optional phone choice; home promises "when it opens", not a launch day', () => {
+  const p = read('privacy.html');
+  assert(p.includes("If you tell us which phone you use (iPhone, Android or both), we keep it with your waitlist signup so we know who to tell first. It's optional."));
+  assert(p.includes('Si nos dices qué teléfono usas (iPhone, Android o los dos), lo guardamos con tu registro en la lista de espera para saber a quién avisar primero. Es opcional.'));
+  for (const h of [read('index.html'), read('es.html')]) assert(!/the day it opens|el día que abra/.test(h));
+  assert(read('index.html').includes("we'll set you up personally when it opens.") && read('es.html').includes('te configuramos personalmente cuando abra.'));
+  assert(read('assets/brand/brand.css').includes('.wl-phone { gap: 5px; flex-wrap: nowrap; }'), 'three pills on one line on small phones');
+});
