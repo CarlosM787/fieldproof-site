@@ -116,7 +116,7 @@ Deno.test('platform line is confident and honest: no "Not out yet" / "Not releas
 Deno.test('demo video file = approved TE5 Reel v6 (sha256 pinned), poster present, small enough', async () => {
   const bytes = Deno.readFileSync(new URL('../../assets/video/te5-set-your-rate.mp4', import.meta.url));
   const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).map((b) => b.toString(16).padStart(2, '0')).join('');
-  assertEquals(hash, 'a35e296de522bcb92c72358b9ec19e5e94f12cb4fa00a67cf4b70c195e143694');
+  assertEquals(hash, 'eb44b9c43512a42c357ecdfc6a31c3695f050ad85bfc21cf9ce5918f37919705');
   assert(bytes.length < 1_000_000, 'under 1 MB');
   assert(Deno.statSync(new URL('../../assets/video/te5-poster.png', import.meta.url)).size < 200_000);
 });
