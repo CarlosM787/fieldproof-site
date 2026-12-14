@@ -181,12 +181,13 @@ nav .nav-links a.btn { white-space: nowrap; }
   .hero-copy { display: contents; }
   .hero-copy .eyebrow { order: 1; }
   .hero-copy h1 { order: 2; }
-  .proof-col { order: 3; margin: 18px 0 6px; }
-  .hero-copy .sub { order: 4; }
-  .hero-copy .hero-ctas { order: 5; }
+  .hero-copy .sub { order: 3; margin-top: 14px; }
+  .hero-copy .wl-hero { order: 4; }
+  .hero-copy .hero-links { order: 5; }
   .hero-copy .price-strip { order: 6; }
-  .hero-copy .hero-note { order: 7; }
-  .hero-copy .checks { order: 8; }
+  .proof-col { order: 7; margin: 26px 0 6px; }
+  .hero-copy .hero-note { order: 8; }
+  .hero-copy .checks { order: 9; }
   .proof { padding: 18px 16px 14px; }
   .proof-quote { font-size: 16px; }
 }
@@ -222,3 +223,21 @@ html.te-ask body::before { content: ""; display: block; height: 153px; backgroun
 @media (min-width: 768px) { html.te-ask body::before { height: 64px; } html.te-ask[lang="es"] body::before { height: 81px; } }
 @media (min-width: 1024px) { html.te-ask[lang="es"] body::before { height: 64px; } }
 @media print { html.te-ask body::before { display: none; } }
+
+/* IG bio-link work order (12/13): the waitlist form sits in the hero, above the fold on a phone. Same endpoint and
+   fields as the #join card (assets/waitlist.js drives it); trade is asked only in the bottom card. */
+.wl-hero { margin-top: 22px; max-width: 540px; }
+.wl-hero-status { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 700; color: var(--ink); background: #fff; border: 1px solid #DCE4F5; border-radius: 999px; padding: 6px 12px; margin-bottom: 12px; }
+.wl-hero-status .dot { width: 8px; height: 8px; border-radius: 50%; background: #F5B800; flex: 0 0 auto; }
+.wl-hero-row { display: flex; gap: 8px; }
+.wl-hero-row input[type="email"] { flex: 1 1 auto; min-width: 0; padding: 14px 16px; border: 2px solid #C9D5F0; border-radius: 12px; font-size: 16px; font-family: inherit; background: #fff; color: var(--ink); }
+.wl-hero-row input[type="email"]:focus { outline: 3px solid rgba(29,78,216,.25); border-color: var(--blue); }
+.wl-hero-row button { flex: 0 0 auto; padding: 14px 18px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.wl-hero-row button:hover { background: var(--blue-dark); }
+.wl-hero-row button:disabled { opacity: .6; }
+.wl-hero .wl-msg { text-align: left; }
+.wl-hero .wl-consent { text-align: left; margin-top: 8px; font-size: 12.5px; }
+.hero-links { margin-top: 14px; display: flex; gap: 8px 22px; flex-wrap: wrap; font-weight: 800; font-size: 15px; }
+.hero-links a { color: var(--blue); text-decoration: none; }
+.hero-links a:hover { text-decoration: underline; }
+@media (max-width: 520px) { .wl-hero-row { flex-direction: column; } .wl-hero-row button { padding: 16px; font-size: 17px; } .wl-hero-status { font-size: 12.5px; } }

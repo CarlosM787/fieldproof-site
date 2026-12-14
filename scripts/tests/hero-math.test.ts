@@ -72,7 +72,7 @@ for (const [page, quote, unpriced, cta, strip] of [
 
   Deno.test(`${page}: every waitlist call to action uses one name`, () => {
     const html = read(page);
-    const labels = [...html.matchAll(/data-cta="(?:nav_get_app|hero_get_app|footer_get_access)"[^>]*>([^<]+)</g)].map((m) => m[1]);
+    const labels = [...html.matchAll(/data-cta="(?:nav_get_app|hero_waitlist|footer_get_access)"[^>]*>([^<]+)</g)].map((m) => m[1]);
     labels.push(/<button type="submit" id="wl-btn">([^<]+)</.exec(html)![1]);
     assertEquals(labels.length, 4);
     assertEquals(new Set(labels).size, 1, labels.join(' | '));

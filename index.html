@@ -256,6 +256,7 @@
   <script src="/analytics.js" defer></script>
   <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
   <link rel="preload" href="/assets/fonts/barlow-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/assets/waitlist.js" defer></script>
   <link rel="stylesheet" href="/assets/brand/brand.css" />
   <script type="application/ld+json" id="faq-ld">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Does the AI set my prices?","acceptedAnswer":{"@type":"Answer","text":"No, and it never will. The AI only turns your spoken walkthrough into a list of work items. Every price comes from you: the rates saved in My Prices (your hourly rate, your material costs, your markup) or an amount you enter. Every line item shows exactly where its number came from."}},{"@type":"Question","name":"What if it mishears me?","acceptedAnswer":{"@type":"Answer","text":"You see everything it heard before anything is priced, on one review screen. Fix a quantity, delete a line, add what's missing. It takes seconds. And if you didn't say a measurement, it stays blank until you fill it in. It never guesses."}},{"@type":"Question","name":"Does it work with no signal?","acceptedAnswer":{"@type":"Answer","text":"Partly. If an estimate is already open on your phone when you lose signal, you can record the walkthrough: the recording stays on your phone, even if the app closes, and goes up when you’re back in range and tap “Retry Uploads.” Your estimates are saved to your account, so a dead zone doesn’t erase them. Starting a new estimate, opening the ones you’ve saved, turning a walkthrough into an estimate and sending it all need a signal — so in a basement or way out on a ranch, start the estimate before you go in and leave it open, record there, and finish once you’re back in range."}},{"@type":"Question","name":"How does my customer approve?","acceptedAnswer":{"@type":"Answer","text":"You text them a link. It opens in their browser: no app to install, no account to create. They see a clean, line-by-line proposal and tap Approve. You get the approval recorded with a timestamp."}},{"@type":"Question","name":"What trades does it support?","acceptedAnswer":{"@type":"Answer","text":"Handyman, painting, drywall, and general work today — with pre-loaded price templates for each that you customize once and reuse forever. More trades are coming, based on what the first contractors ask for."}},{"@type":"Question","name":"What about mid-job changes?","acceptedAnswer":{"@type":"Answer","text":"The customer adds work halfway through? Hit \"+ Change\" on the job, say what changed, and send them a priced change order to approve — before you do the extra work. No more unpaid extras."}},{"@type":"Question","name":"iPhone or Android?","acceptedAnswer":{"@type":"Answer","text":"Android first: that's where the build runs and where it has been tested on a real phone. iPhone is next on the roadmap. Join the waitlist and we'll tell you the moment it opens."}}]}</script>
   <script>/* Room for the analytics band before first paint, so the page never jumps when analytics.js adds it (CLS); analytics.js clears it. */try{if(/^(www\.)?talkestimate\.com$/.test(location.hostname)&&localStorage.getItem('te.consent.v1')===null){document.documentElement.classList.add('te-ask');setTimeout(function(){document.documentElement.classList.remove('te-ask')},6000)}}catch(e){}</script>
@@ -284,10 +285,18 @@
       <div class="eyebrow">POWERED BY AI. PRICED BY YOU.</div>
       <h1>Talk the job.<br>Send the estimate <em>before you leave the driveway.</em></h1>
       <p class="sub">TalkEstimate turns your jobsite walkthrough into a priced, professional estimate your customer approves by text. Priced with <b>your</b> saved rates or your own amounts, never AI guesses.</p>
-      <div class="hero-ctas">
-        <a class="btn big" href="#join" data-cta="hero_get_app">Join the waitlist</a>
-        <a class="btn big ghost" href="#demo" data-cta="hero_see_demo">See it in action</a>
-      </div>
+      <form class="wl-hero" id="join-top" data-waitlist aria-label="Join the waitlist">
+        <div class="wl-hero-status"><span class="dot" aria-hidden="true"></span>Not out yet · Android first · we tell you the day it opens</div>
+        <div class="wl-hero-row">
+          <label for="top-email" class="sr-only">Your email address</label>
+          <input type="email" id="top-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required />
+          <input class="hp" type="text" name="te_hp_x" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <button type="submit" data-cta="hero_waitlist">Join the waitlist</button>
+        </div>
+        <div class="wl-msg" role="status" aria-live="polite"></div>
+        <p class="wl-consent">By joining, you agree to our <a href="privacy.html">Privacy&nbsp;Policy</a>. No spam — we email you personally to get you set up.</p>
+      </form>
+      <div class="hero-links"><a href="#demo" data-cta="hero_see_demo">See it in action ↓</a></div>
       <div class="price-strip" aria-label="Pricing when it opens">
         <span class="ps"><b>Free</b> $0</span>
         <span class="ps"><b>Starter</b> $20/mo</span>

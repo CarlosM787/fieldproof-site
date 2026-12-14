@@ -13,10 +13,11 @@ for (const page of ['index.html', 'es.html']) {
   const html = read(page);
 
   Deno.test(`${page}: every waitlist button jumps straight to the form`, () => {
-    for (const cta of ['nav_get_app', 'hero_get_app', 'footer_get_access']) {
+    // IG bio-link work order (12/13): the hero no longer jumps anywhere; it holds its own form (hero-form.test.ts).
+    for (const cta of ['nav_get_app', 'footer_get_access']) {
       assertEquals((html.match(new RegExp(`<a class="btn[^"]*" href="#join" data-cta="${cta}">`, 'g')) ?? []).length, 1, cta);
     }
-    assert(!/href="#pricing" data-cta="(nav_get_app|hero_get_app|footer_get_access)"/.test(html), 'no waitlist button stops at the pricing heading');
+    assert(!/href="#pricing" data-cta="(nav_get_app|hero_waitlist|footer_get_access)"/.test(html), 'no waitlist button stops at the pricing heading');
   });
 
   Deno.test(`${page}: #join is the one waitlist card, and it holds the form`, () => {

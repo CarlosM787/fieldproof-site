@@ -309,7 +309,7 @@ for (const p of PAGES) {
 
   Deno.test(`${p.name}: the bot trap is not an autofill target (no company/organization/address name), and is still sent as "company" so the server is unchanged`, () => {
     const html = Deno.readTextFileSync(new URL(p.file, import.meta.url));
-    const trap = html.match(/<input class="hp"[^>]*>/)?.[0] ?? '';
+    const trap = html.match(/<input class="hp"[^>]*id="wl-hp"[^>]*>/)?.[0] ?? '';
     assert(trap.includes('id="wl-hp"'), p.name);
     assertFalse(/company|organi[sz]ation|business|address|name="(name|email|tel|url)"/i.test(trap), `${p.name}: ${trap}`);
     assert(/tabindex="-1"/.test(trap) && /aria-hidden="true"/.test(trap) && /autocomplete="off"/.test(trap), p.name);
