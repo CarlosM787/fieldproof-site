@@ -53,6 +53,12 @@ Deno.test('waitlist.js reports the hero as waitlist_hero and every other inline 
   assertEquals((JS.match(/form_name: formName/g) ?? []).length, 3);
 });
 
+Deno.test('phones: the compact hero rules exist so the button fits on screen 1 even with the first-visit analytics band (177bf15 live check)', () => {
+  const m = CSS.slice(CSS.indexOf('@media (max-width: 520px) {'));
+  assert(m.includes('.hero { padding-top: 22px; }') && m.includes('.hero h1 { font-size: 30px;'), 'compact hero on phones');
+  assert(m.includes('.wl-hero-row { flex-direction: column;'), 'stacked email + button');
+});
+
 Deno.test('phone layout: promise, form, demo link, prices, then the proof card', () => {
   const m = CSS.slice(CSS.indexOf('@media (max-width: 860px) {'));
   const order = (sel: string) => Number(new RegExp(`${sel.replace(/[.]/g, '\\.')} \\{ order: (\\d+);`).exec(m)![1]);
