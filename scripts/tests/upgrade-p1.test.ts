@@ -185,6 +185,6 @@ Deno.test('unsubscribe page: noindex, no referrer, no analytics, token stripped 
 
 Deno.test('privacy: the welcome email and one-click unsubscribe are disclosed, EN + ES', () => {
   const p = read('privacy.html');
-  assert(p.includes('When you join, we send you one welcome email with a printable estimate checklist, and later we email you when TalkEstimate opens. Every email has a one-click unsubscribe link.'));
-  assert(p.includes('Cuando te unes, te enviamos un correo de bienvenida con una lista para revisar estimados, y después te escribimos cuando TalkEstimate abra. Cada correo trae un enlace para darte de baja con un clic.'));
+  assert(p.includes('When you join, we send you a welcome email (one at most) with a printable estimate checklist, and later we email you when TalkEstimate opens. Every email has a one-click unsubscribe link.'));
+  assert(p.includes('Cuando te unes, te enviamos un correo de bienvenida (uno como máximo) con una lista para revisar estimados, y después te escribimos cuando TalkEstimate abra. Cada correo trae un enlace para darte de baja con un clic.'));
 });
