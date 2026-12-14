@@ -118,6 +118,9 @@
     #video .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 820px; margin: 34px auto 0; background: var(--ink); border-radius: var(--radius); overflow: hidden; }
     #video .video-frame.is-vertical { aspect-ratio: 9 / 16; max-width: 340px; background-size: cover; background-position: center; }
     #video .video-frame video { position: absolute; inset: 0; }
+    #video .video-cta { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; color: var(--muted); font-size: 15px; }
+    #video .video-cta-btn { display: inline-block; padding: 12px 22px; border-radius: 999px; background: #F5B800; color: #111A2E; font-weight: 800; text-decoration: none; box-shadow: 0 6px 16px rgba(245,184,0,.35); }
+    #video .video-cta-btn:hover { background: #E5AC00; }
     #video .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video-play { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: transparent; border: 0; color: #fff; font-size: 20px; font-weight: 800; cursor: pointer; font-family: inherit; }
     .video-play:hover { background: rgba(255,255,255,.06); }
@@ -274,7 +277,7 @@
           <input class="hp" type="text" name="te_hp_x" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" data-cta="hero_waitlist">Únete a la lista de espera</button>
         </div>
-        <fieldset class="wl-phone"><legend class="sr-only">Tu teléfono</legend><span class="wl-phone-label" aria-hidden="true">Tu teléfono</span><label><input type="radio" name="phone_type" value="iphone" /><span>iPhone</span></label><label><input type="radio" name="phone_type" value="android" /><span>Android</span></label><label><input type="radio" name="phone_type" value="both" /><span>Los dos</span></label></fieldset>
+        <fieldset class="wl-phone"><legend class="sr-only">Tu teléfono</legend><span class="wl-phone-label" aria-hidden="true">Tu teléfono</span><label><input type="radio" name="phone_type" value="iphone" /><span>iPhone</span></label><label><input type="radio" name="phone_type" value="android" /><span>Android</span></label><label><input type="radio" name="phone_type" value="both" /><span>Ambos</span></label></fieldset>
         <div class="wl-msg" role="status" aria-live="polite"></div>
         <p class="wl-consent">Al unirte, aceptas nuestra <a href="privacy.html">Política de Privacidad</a>. Sin spam — te escribimos personalmente para configurarte.</p>
       </form>
@@ -355,6 +358,7 @@
         <span class="video-play-circle" aria-hidden="true">▶</span><span>Ver video</span>
       </button>
     </div>
+    <p class="video-cta"><span>¿Te gusta? Te avisamos en cuanto abra.</span> <a class="video-cta-btn" href="#join" data-cta="video_waitlist">Únete a la lista de espera ↓</a></p>
   </div>
 </section>
 
@@ -489,7 +493,7 @@
           <option>Otro</option>
         </select>
         <label for="wl-phone" class="sr-only">Tu teléfono</label>
-        <select id="wl-phone" name="phone_type" aria-label="Tu teléfono"><option value="">Tu teléfono…</option><option value="iphone">iPhone</option><option value="android">Android</option><option value="both">Los dos</option></select>
+        <select id="wl-phone" name="phone_type" aria-label="Tu teléfono"><option value="">Tu teléfono…</option><option value="iphone">iPhone</option><option value="android">Android</option><option value="both">Ambos</option></select>
         <input class="hp" type="text" id="wl-hp" name="te_hp_x" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div id="wl-ts"></div>
         <button type="submit" id="wl-btn">Únete a la lista de espera</button>

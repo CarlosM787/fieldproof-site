@@ -130,3 +130,16 @@ Deno.test('privacy explains the optional phone choice; home promises "when it op
   assert(read('index.html').includes("we'll set you up personally when it opens.") && read('es.html').includes('te configuramos personalmente cuando abra.'));
   assert(read('assets/brand/brand.css').includes('.wl-phone { gap: 5px; flex-wrap: nowrap; }'), 'three pills on one line on small phones');
 });
+
+// MCR5 12/13: "Both / Ambos" on every phone choice; IG Owner: the video's end-card pill is not clickable, so a real Join sits under it.
+Deno.test('phone choice reads iPhone, Android, Both / Ambos; a real Join button sits under the video', () => {
+  for (const [f, both, cta] of [['index.html', 'Both', 'Join the waitlist ↓'], ['es.html', 'Ambos', 'Únete a la lista de espera ↓']] as const) {
+    const h = read(f);
+    assert(!h.includes('Los dos<'), f);
+    const order = [...h.matchAll(/value="(iphone|android|both)"/g)].map((m) => m[1]).join(',');
+    assert(/^(iphone,android,both,?)+$/.test(order + ','), `${f} order ${order}`);
+    assert(h.includes(`<span>${both}</span>`) && h.includes(`<option value="both">${both}</option>`), f);
+    const v = h.slice(h.indexOf('<section id="video"'), h.indexOf('</section>', h.indexOf('<section id="video"')));
+    assert(v.includes(`href="#join" data-cta="video_waitlist">${cta}</a>`), f);
+  }
+});
