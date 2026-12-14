@@ -15,7 +15,7 @@ for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
   const form = hero.slice(hero.indexOf('<form class="wl-hero"'), hero.indexOf('</form>') + 7);
 
   Deno.test(`${page}: one hero waitlist form, inside the hero copy, before the proof card`, () => {
-    assertEquals((html.match(/<form class="wl-hero" id="join-top" data-waitlist /g) ?? []).length, 1);
+    assertEquals((html.match(/<form class="wl-hero" id="join-top" data-waitlist data-form-name="waitlist_hero" /g) ?? []).length, 1);
     assert(form.length > 50, 'form is in the hero');
     assert(hero.indexOf('<form class="wl-hero"') < hero.indexOf('<div class="proof-col">'), 'before the proof card in the markup');
     assert(hero.indexOf('<p class="sub">') < hero.indexOf('<form class="wl-hero"'), 'after the one-line promise');
@@ -46,6 +46,11 @@ for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
 Deno.test('waitlist.js drives every data-waitlist form and sends the attribution', () => {
   assert(JS.includes("document.querySelectorAll('form[data-waitlist]')"));
   assert(JS.includes('attribution()') && JS.includes("'https://api.talkestimate.com/functions/v1/join-waitlist'"));
+});
+
+Deno.test('waitlist.js reports the hero as waitlist_hero and every other inline form as waitlist_inline (Advisor 288)', () => {
+  assert(JS.includes("var formName = form.getAttribute('data-form-name') || 'waitlist_inline';"));
+  assertEquals((JS.match(/form_name: formName/g) ?? []).length, 3);
 });
 
 Deno.test('phone layout: promise, form, demo link, prices, then the proof card', () => {

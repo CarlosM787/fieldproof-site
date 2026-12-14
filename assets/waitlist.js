@@ -36,6 +36,8 @@
   function gaIds() { try { return window.teGaIds ? window.teGaIds() : Promise.resolve({}); } catch (e) { return Promise.resolve({}); } }
 
   function wire(form) {
+    // Advisor 288: the home hero names itself (data-form-name="waitlist_hero") so GA can tell it from the tool pages.
+    var formName = form.getAttribute('data-form-name') || 'waitlist_inline';
     var btn = form.querySelector('button[type="submit"]');
     var msg = form.querySelector('.wl-msg');
     var email = form.querySelector('input[name="email"]');
@@ -48,14 +50,14 @@
     form.addEventListener('focusin', function () {
       if (started) return;
       started = true;
-      track('form_start', { form_name: 'waitlist_inline' });
+      track('form_start', { form_name: formName });
     });
 
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
       if (btn.disabled) return; // one request at a time
       // An attempt (the button was pressed with a valid form), never "a lead".
-      track('waitlist_submit_attempt', { form_name: 'waitlist_inline' });
+      track('waitlist_submit_attempt', { form_name: formName });
       btn.disabled = true;
       msg.className = 'wl-msg';
       msg.textContent = '';
@@ -89,7 +91,7 @@
       } catch (err) {
         msg.className = 'wl-msg err';
         msg.textContent = serverSaid || T.failed;
-        track('form_submit_error', { form_name: 'waitlist_inline' });
+        track('form_submit_error', { form_name: formName });
       } finally {
         btn.disabled = false;
       }
