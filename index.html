@@ -382,7 +382,7 @@
 <section id="video" hidden>
   <div class="wrap center">
     <h2>See how TalkEstimate works</h2>
-    <p class="lead">A short walkthrough of the real app, recorded by the founder.</p>
+    <p class="lead">A short look at the real app: the Android test build, with example data.</p>
     <div class="video-frame" id="video-frame">
       <button type="button" class="video-play" id="video-play" aria-label="Play the TalkEstimate walkthrough video">
         <span class="video-play-circle" aria-hidden="true">▶</span><span>Play video</span>
@@ -680,13 +680,19 @@
   // Nothing loads from the video host until the visitor taps Play.
   (function () {
     var VIDEO_URL = '';
+    // Or a SELF-HOSTED clip (12/13 upgrade plan 1f): a short MP4/WebM under /assets/video/ plus a poster. No third-party
+    // player, no cookies, nothing downloads until Play. Only an approved, real-app clip with example data goes here.
+    var VIDEO_FILE = '';
+    var VIDEO_POSTER = '';
     var VIDEO_THUMB = '';
     var section = document.getElementById('video');
     var frame = document.getElementById('video-frame');
     var play = document.getElementById('video-play');
     if (!section || !frame || !play) return;
     var ok = /^https:\/\/(www\.)?(loom\.com\/embed\/|youtube-nocookie\.com\/embed\/|youtube\.com\/embed\/|player\.vimeo\.com\/video\/)/.test(VIDEO_URL);
-    if (!ok) return; // stays hidden
+    var own = /^\/assets\/video\/[a-z0-9-]+\.(mp4|webm)$/.test(VIDEO_FILE) && /^\/assets\/video\/[a-z0-9-]+\.(jpg|webp|png)$/.test(VIDEO_POSTER);
+    if (!ok && !own) return; // stays hidden
+    if (own) VIDEO_THUMB = VIDEO_POSTER;
     if (VIDEO_THUMB) {
       frame.style.backgroundImage = "url('" + VIDEO_THUMB + "')";
       frame.style.backgroundSize = 'cover';
@@ -694,6 +700,15 @@
     }
     section.hidden = false;
     play.addEventListener('click', function () {
+      if (own) {
+        var v = document.createElement('video');
+        v.src = VIDEO_FILE; v.poster = VIDEO_POSTER; v.controls = true; v.autoplay = true; v.playsInline = true; v.preload = 'auto';
+        v.setAttribute('playsinline', ''); v.style.width = '100%'; v.style.height = '100%'; v.style.objectFit = 'contain'; v.style.background = '#000';
+        frame.innerHTML = '';
+        frame.appendChild(v);
+        if (window.teTrack) window.teTrack('video_play', { section: 'demo_video', source: 'self_hosted' });
+        return;
+      }
       var iframe = document.createElement('iframe');
       iframe.src = VIDEO_URL;
       iframe.title = 'TalkEstimate walkthrough video';
