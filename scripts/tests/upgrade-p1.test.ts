@@ -188,3 +188,10 @@ Deno.test('privacy: the welcome email and one-click unsubscribe are disclosed, E
   assert(p.includes('When you join, we send you a welcome email (one at most) with a printable estimate checklist, and later we email you when TalkEstimate opens. Every email has a one-click unsubscribe link.'));
   assert(p.includes('Cuando te unes, te enviamos un correo de bienvenida (uno como máximo) con una lista para revisar estimados, y después te escribimos cuando TalkEstimate abra. Cada correo trae un enlace para darte de baja con un clic.'));
 });
+
+Deno.test('privacy names the AI vendor, not a model (2026-12-14 model migration keeps it true), EN + ES', () => {
+  const p = read('privacy.html');
+  assert(!/Whisper|GPT-4o/.test(p), 'no model names');
+  assert(p.includes('OpenAI’s speech-to-text service') && p.includes('an OpenAI language model'));
+  assert(p.includes('servicio de voz a texto de OpenAI') && p.includes('un modelo de lenguaje de OpenAI'));
+});
