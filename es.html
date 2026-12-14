@@ -116,6 +116,8 @@
 
     /* Video demo — totalmente oculto hasta configurar una URL */
     #video .video-frame { position: relative; aspect-ratio: 16 / 9; max-width: 820px; margin: 34px auto 0; background: var(--ink); border-radius: var(--radius); overflow: hidden; }
+    #video .video-frame.is-vertical { aspect-ratio: 9 / 16; max-width: 340px; background-size: cover; background-position: center; }
+    #video .video-frame video { position: absolute; inset: 0; }
     #video .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .video-play { position: absolute; inset: 0; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; background: transparent; border: 0; color: #fff; font-size: 20px; font-weight: 800; cursor: pointer; font-family: inherit; }
     .video-play:hover { background: rgba(255,255,255,.06); }
@@ -265,7 +267,7 @@
       <h1>Habla el trabajo.<br>Envía el estimado <em>antes de irte de la casa del cliente.</em></h1>
       <p class="sub">TalkEstimate convierte tu recorrido hablado (<b>en español o inglés</b>) en un estimado profesional que tu cliente aprueba por texto. Con <b>tus</b> precios, nunca inventados por la IA.</p>
       <form class="wl-hero" id="join-top" data-waitlist data-form-name="waitlist_hero" aria-label="Únete a la lista de espera">
-        <div class="wl-hero-status"><span class="dot" aria-hidden="true"></span>Llega pronto a iPhone y Android</div>
+        <div class="wl-hero-status"><span class="cap">Próximamente en</span> <b>iPhone y Android</b></div>
         <div class="wl-hero-row">
           <label for="top-email" class="sr-only">Tu correo electrónico</label>
           <input type="email" id="top-email" name="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required />
@@ -284,7 +286,7 @@
         <span class="ps-note">Prueba gratis de 14 días cuando abra, sin tarjeta</span>
         <a href="#pricing" data-cta="hero_see_plans">Ver planes →</a>
       </div>
-      <div class="hero-note">Llega pronto a iPhone y Android · La versión de prueba de Android ya corre en un teléfono real</div>
+      <div class="hero-note">Próximamente en iPhone y Android · La versión de prueba de Android ya corre en un teléfono real</div>
       <div class="checks">
         <div>Tus precios, siempre</div>
         <div>Habla en español o inglés</div>
@@ -344,6 +346,18 @@
 </section>
 
 <!-- Video demo: oculto hasta configurar VIDEO_URL al final de este archivo. -->
+<section id="video" hidden>
+  <div class="wrap center">
+    <h2>Mira cómo funciona TalkEstimate</h2>
+    <p class="lead">Un vistazo de 18 segundos a la app real (en inglés): la versión de prueba de Android, con datos de ejemplo.</p>
+    <div class="video-frame" id="video-frame">
+      <button type="button" class="video-play" id="video-play" aria-label="Ver el video de TalkEstimate">
+        <span class="video-play-circle" aria-hidden="true">▶</span><span>Ver video</span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <section id="screens">
   <div class="wrap center">
     <h2>La app real, no una maqueta</h2>
@@ -358,17 +372,6 @@
   </div>
 </section>
 
-<section id="video" hidden>
-  <div class="wrap center">
-    <h2>Mira cómo funciona TalkEstimate</h2>
-    <p class="lead">Un vistazo corto a la app real: la versión de prueba de Android, con datos de ejemplo.</p>
-    <div class="video-frame" id="video-frame">
-      <button type="button" class="video-play" id="video-play" aria-label="Ver el video de TalkEstimate">
-        <span class="video-play-circle" aria-hidden="true">▶</span><span>Ver video</span>
-      </button>
-    </div>
-  </div>
-</section>
 
 <section class="rule-band">
   <div class="wrap center">
@@ -472,7 +475,7 @@
     <p class="plans-note">Cuando abra: 14 días con todo encendido, sin tarjeta. Después te quedas en Gratis a menos que escojas un plan, y nunca se te cobra sin suscribirte. Sin precio por usuario. Tus estimados y registros son tuyos en todos los planes, aunque dejes de pagar.</p>
     <div class="price-card" id="join">
       <div class="price-tag">LISTA DE ESPERA</div>
-      <p style="margin-top:8px;color:var(--muted)">Llega pronto a iPhone y Android. Únete a la lista de espera y te configuramos personalmente el día que abra.</p>
+      <p style="margin-top:8px;color:var(--muted)">Próximamente en iPhone y Android. Únete a la lista de espera y te configuramos personalmente el día que abra.</p>
       <form class="wl-form" id="wl">
         <label for="wl-email" class="sr-only">Tu correo electrónico</label>
         <input type="email" id="wl-email" name="email" placeholder="tu@correo.com" autocomplete="email" inputmode="email" required />
@@ -666,8 +669,8 @@
     var VIDEO_URL = '';
     // O un clip PROPIO (plan 12/13, 1f): MP4/WebM corto en /assets/video/ con imagen de portada. Sin reproductor de terceros,
     // sin cookies, nada se descarga hasta tocar Reproducir. Solo un clip aprobado de la app real con datos de ejemplo.
-    var VIDEO_FILE = '';
-    var VIDEO_POSTER = '';
+    var VIDEO_FILE = '/assets/video/te5-set-your-rate.mp4'; // Reel TE5 v6 (en inglés), GO del Advisor REEL FORMAT v6, sha256 a35e296d…
+    var VIDEO_POSTER = '/assets/video/te5-poster.png';
     var VIDEO_THUMB = '';
     var section = document.getElementById('video');
     var frame = document.getElementById('video-frame');
@@ -676,7 +679,7 @@
     var ok = /^https:\/\/(www\.)?(loom\.com\/embed\/|youtube-nocookie\.com\/embed\/|youtube\.com\/embed\/|player\.vimeo\.com\/video\/)/.test(VIDEO_URL);
     var own = /^\/assets\/video\/[a-z0-9-]+\.(mp4|webm)$/.test(VIDEO_FILE) && /^\/assets\/video\/[a-z0-9-]+\.(jpg|webp|png)$/.test(VIDEO_POSTER);
     if (!ok && !own) return; // se queda oculta
-    if (own) VIDEO_THUMB = VIDEO_POSTER;
+    if (own) { VIDEO_THUMB = VIDEO_POSTER; frame.classList.add('is-vertical'); }
     if (VIDEO_THUMB) {
       frame.style.backgroundImage = "url('" + VIDEO_THUMB + "')";
       frame.style.backgroundSize = 'cover';

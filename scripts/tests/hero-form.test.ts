@@ -33,7 +33,7 @@ for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
   });
 
   Deno.test(`${page}: honest status line (not out yet), same button words as every other waitlist button`, () => {
-    assert(es ? form.includes('Llega pronto a iPhone y Android') : form.includes('Coming to iPhone &amp; Android'));
+    assert(es ? form.includes('<span class="cap">Próximamente en</span> <b>iPhone y Android</b>') : form.includes('<span class="cap">Coming to</span> <b>iPhone &amp; Android</b>'));
     assert(form.includes(es ? '<button type="submit" data-cta="hero_waitlist">Únete a la lista de espera</button>' : '<button type="submit" data-cta="hero_waitlist">Join the waitlist</button>'));
     assert(!/\d[\d,]* (contractors|contratistas|people|personas) (joined|se unieron)/i.test(hero), 'no signup counts claimed');
   });

@@ -8,7 +8,7 @@ const read = (p: string) => raw(p).replace(/\n\s*/g, ' ');
 Deno.test('option B: Home says not released; Support says plans open at launch; Account shows the plan only (EN + ES)', () => {
   // Carlos 11/10 (MCR5, 08:56): "Coming to iPhone &amp; Android", the same on home, account and support, EN and ES.
   for (const p of ['index.html', 'support.html', 'account/index.html']) assert((read(p).match(/Coming to iPhone &amp; Android/g) ?? []).length >= 1, p);
-  for (const p of ['es.html', 'support.html', 'es/cuenta/index.html']) assert((read(p).match(/Llega pronto a iPhone y Android/g) ?? []).length >= 1, p);
+  for (const p of ['es.html', 'support.html', 'es/cuenta/index.html']) assert((read(p).match(/Próximamente en iPhone y Android/g) ?? []).length >= 1, p);
   for (const p of ['index.html', 'es.html', 'support.html', 'account/index.html', 'es/cuenta/index.html']) {
     assert(!/early access|acceso anticipado|on Google Play|en Google Play|App Store/i.test(read(p)), `${p}: no early access or store release`);
   }

@@ -21,10 +21,12 @@ for (const page of ['index.html', 'es.html']) {
   const html = read(page);
   const script = html.slice(html.indexOf("var VIDEO_URL = '';") - 400, html.indexOf('</script>', html.indexOf("var VIDEO_URL = '';")));
 
-  Deno.test(`${page}: the demo video stays hidden by default (no URL, no file)`, () => {
+  Deno.test(`${page}: the demo video is the approved TE5 Reel v6, self-hosted; hidden in the markup until the script shows it`, () => {
     assert(/<section id="video" hidden>/.test(html));
-    assert(script.includes("var VIDEO_URL = '';") && script.includes("var VIDEO_FILE = '';") && script.includes("var VIDEO_POSTER = '';"));
+    assert(script.includes("var VIDEO_URL = '';"), 'no third-party player');
+    assert(script.includes("var VIDEO_FILE = '/assets/video/te5-set-your-rate.mp4';") && script.includes("var VIDEO_POSTER = '/assets/video/te5-poster.png';"));
     assert(script.includes('if (!ok && !own) return;'));
+    assert(script.includes("frame.classList.add('is-vertical')"), 'the 9:16 Reel gets a vertical frame');
   });
 
   Deno.test(`${page}: a self-hosted clip must live under /assets/video/ with a poster; nothing loads before Play`, () => {
@@ -39,7 +41,7 @@ for (const page of ['index.html', 'es.html']) {
   Deno.test(`${page}: the video lead line is honest about what the clip is`, () => {
     assert(page === 'index.html'
       ? html.includes('A short look at the real app: the Android test build, with example data.')
-      : html.includes('Un vistazo corto a la app real: la versión de prueba de Android, con datos de ejemplo.'));
+      : html.includes('Un vistazo de 18 segundos a la app real (en inglés): la versión de prueba de Android, con datos de ejemplo.'));
     assert(!/grabado por el fundador|recorded by the founder/.test(html));
   });
 }
@@ -106,6 +108,15 @@ Deno.test('platform line is confident and honest: no "Not out yet" / "Not releas
     assert(!/Not out yet|Not released yet —|Todavía no disponible —/.test(h), p);
     assert(!/available now|download|descarga|disponible ya|App Store|Google Play|Play Store/i.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), `${p}: no availability or store claim`);
   }
-  assert(read('index.html').includes('<span class="dot" aria-hidden="true"></span>Coming to iPhone &amp; Android</div>'));
-  assert(read('es.html').includes('<span class="dot" aria-hidden="true"></span>Llega pronto a iPhone y Android</div>'));
+  assert(read('index.html').includes('<div class="wl-hero-status"><span class="cap">Coming to</span> <b>iPhone &amp; Android</b></div>'));
+  assert(read('es.html').includes('<div class="wl-hero-status"><span class="cap">Próximamente en</span> <b>iPhone y Android</b></div>'));
+});
+
+// The clip on the site is byte-for-byte the Advisor-approved Instagram file (REEL FORMAT v6, TE5).
+Deno.test('demo video file = approved TE5 Reel v6 (sha256 pinned), poster present, small enough', async () => {
+  const bytes = Deno.readFileSync(new URL('../../assets/video/te5-set-your-rate.mp4', import.meta.url));
+  const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).map((b) => b.toString(16).padStart(2, '0')).join('');
+  assertEquals(hash, 'a35e296de522bcb92c72358b9ec19e5e94f12cb4fa00a67cf4b70c195e143694');
+  assert(bytes.length < 1_000_000, 'under 1 MB');
+  assert(Deno.statSync(new URL('../../assets/video/te5-poster.png', import.meta.url)).size < 200_000);
 });

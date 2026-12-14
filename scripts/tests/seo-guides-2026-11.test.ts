@@ -6,7 +6,7 @@ const ROOT = new URL('../../', import.meta.url);
 const read = (p: string) => Deno.readTextFileSync(new URL(p, ROOT));
 const SITE = 'https://talkestimate.com';
 const EN_B = 'Coming to iPhone &amp; Android';
-const ES_B = 'Llega pronto a iPhone y Android';
+const ES_B = 'Próximamente en iPhone y Android';
 const PAGES = [
   { file: 'guides/how-to-write-an-estimate.html', url: '/guides/how-to-write-an-estimate', lang: 'en', b: EN_B },
   { file: 'es/guias/como-hacer-un-estimado.html', url: '/es/guias/como-hacer-un-estimado', lang: 'es', b: ES_B },

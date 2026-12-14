@@ -227,7 +227,10 @@ html.te-ask body::before { content: ""; display: block; height: 153px; backgroun
 /* IG bio-link work order (12/13): the waitlist form sits in the hero, above the fold on a phone. Same endpoint and
    fields as the #join card (assets/waitlist.js drives it); trade is asked only in the bottom card. */
 .wl-hero { margin-top: 22px; max-width: 540px; }
-.wl-hero-status { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 800; letter-spacing: .01em; color: #fff; background: linear-gradient(90deg, #0B1B3F, #1D4ED8); border: 0; border-radius: 999px; padding: 6px 13px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(29,78,216,.22); }
+/* Platform pill, matching the Instagram v6 end card: outlined navy pill, small-caps "COMING TO", bold platforms. */
+.wl-hero-status { display: inline-flex; align-items: baseline; gap: 8px; font-size: 14px; color: #fff; background: #111A2E; border: 1px solid #34425E; border-radius: 999px; padding: 7px 15px; margin-bottom: 12px; box-shadow: 0 6px 18px rgba(17,26,46,.18); }
+.wl-hero-status .cap { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #9DB0D3; }
+.wl-hero-status b { font-weight: 800; }
 .wl-hero-status .dot { width: 8px; height: 8px; border-radius: 50%; background: #F5B800; flex: 0 0 auto; }
 /* Phone choice (iPhone / Android / Both), optional, one tap. */
 .wl-phone { border: 0; margin: 10px 0 0; padding: 0; min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
@@ -240,8 +243,8 @@ html.te-ask body::before { content: ""; display: block; height: 153px; backgroun
 .wl-hero-row { display: flex; gap: 8px; }
 .wl-hero-row input[type="email"] { flex: 1 1 auto; min-width: 0; padding: 14px 16px; border: 2px solid #C9D5F0; border-radius: 12px; font-size: 16px; font-family: inherit; background: #fff; color: var(--ink); }
 .wl-hero-row input[type="email"]:focus { outline: 3px solid rgba(29,78,216,.25); border-color: var(--blue); }
-.wl-hero-row button { flex: 0 0 auto; padding: 14px 18px; border: 0; border-radius: 12px; background: var(--blue); color: #fff; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; }
-.wl-hero-row button:hover { background: var(--blue-dark); }
+.wl-hero-row button { flex: 0 0 auto; padding: 14px 18px; border: 0; border-radius: 999px; background: #F5B800; color: #111A2E; font-size: 16px; font-weight: 800; cursor: pointer; font-family: inherit; box-shadow: 0 6px 16px rgba(245,184,0,.35); }
+.wl-hero-row button:hover { background: #E5AC00; }
 .wl-hero-row button:disabled { opacity: .6; }
 .wl-hero .wl-msg { text-align: left; }
 .wl-hero .wl-consent { text-align: left; margin-top: 8px; font-size: 12.5px; }

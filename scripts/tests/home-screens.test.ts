@@ -29,10 +29,11 @@ for (const [page, lang] of [['index.html', 'en'], ['es.html', 'es']]) {
   const html = read(page);
   const sec = html.slice(html.indexOf('<section id="screens">'), html.indexOf('</section>', html.indexOf('<section id="screens">')));
 
-  Deno.test(`${page}: one real-screens section, after the demo and before the hidden video`, () => {
+  Deno.test(`${page}: one real-screens section, after the demo video (which follows the demo)`, () => {
     assertEquals((html.match(/<section id="screens">/g) ?? []).length, 1);
     const at = html.indexOf('<section id="screens">');
-    assert(at > html.indexOf('<section class="alt" id="demo">') && at < html.indexOf('<section id="video" hidden>'));
+    const demo = html.indexOf('<section class="alt" id="demo">'), video = html.indexOf('<section id="video" hidden>');
+    assert(demo > 0 && video > demo && at > video, 'demo, then the video, then the screens');
   });
 
   Deno.test(`${page}: four screens in this page's language, lazy, sized, with real alt text`, () => {
