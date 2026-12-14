@@ -43,3 +43,28 @@ for (const page of ['index.html', 'es.html']) {
     assert(!/grabado por el fundador|recorded by the founder/.test(html));
   });
 }
+
+// Carlos 12/13 ~23:00: iPhone and Android launch together. No page may still say Android-only or "iPhone later".
+// Facts about the TEST build (screenshots "of the Android test build") stay, because they are true.
+Deno.test('platform claim: every public page says iPhone and Android; no Android-first / iPhone-later wording', () => {
+  const root = new URL('../../', import.meta.url);
+  const pages: string[] = [];
+  const walk = (dir: URL, rel: string) => {
+    for (const e of Deno.readDirSync(dir)) {
+      if (e.name.startsWith('.') || ['node_modules', 'scripts', '.cf-dist'].includes(e.name)) continue;
+      if (e.isDirectory) walk(new URL(`${e.name}/`, dir), `${rel}${e.name}/`);
+      else if (e.name.endsWith('.html')) pages.push(`${rel}${e.name}`);
+    }
+  };
+  walk(root, '');
+  const banned = /Android first|primero en Android|Android primero|Android coming soon|pronto en Android|iPhone later|iPhone más adelante|iPhone is next|iPhone es lo que sigue/i;
+  const bad = pages.filter((p) => banned.test(read(p)));
+  assertEquals(bad, []);
+  for (const p of ['index.html', 'es.html']) {
+    const h = read(p);
+    assert(h.includes('"operatingSystem": "Android, iOS"'), `${p} schema lists both systems`);
+    assert(/iPhone (and|y) Android/.test(h.slice(h.indexOf('wl-hero-status'), h.indexOf('wl-hero-status') + 200)), `${p} hero status names both`);
+    const hs = h.indexOf('<header class="hero">'); assert(hs > 0 && h.indexOf('</header>', hs) > hs, 'hero found');
+    assert(!/App Store|Google Play|badge/i.test(h.slice(h.indexOf('<header class="hero">'), h.indexOf('</header>', h.indexOf('<header class="hero">')))), `${p}: no store names or badges in the hero`);
+  }
+});

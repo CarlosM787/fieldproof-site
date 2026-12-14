@@ -211,7 +211,7 @@ for (const pg of PAGES) {
     assert(!/\b(most|many) (contractors|businesses|quotes|jobs)\b|\bon average\b|\bstud(y|ies)\b|\bsurveys?\b|\bresearch (shows|says)\b|la mayoría|muchos contratistas|en promedio|estudios?\b|encuestas?/i.test(text), 'no statistic');
     assert(!/<blockquote|testimonial|testimonio/i.test(html), 'no testimonial');
     // Public state B (the approved phrase), the labor guide's app line, and no release, store or plan price claim.
-    assert(html.includes(pg.lang === 'es' ? 'Todavía no disponible — pronto en Android · construida y probada en un teléfono real' : 'Not released yet — Android coming soon · built and tested on a real phone'));
+    assert(html.includes(pg.lang === 'es' ? 'Todavía no disponible — pronto en iPhone y Android · construida y probada en un teléfono real' : 'Not released yet — coming to iPhone and Android · built and tested on a real phone'));
     assert(html.includes(pg.lang === 'es' ? 'La IA organiza lo que dijiste; nunca pone un precio.' : 'The AI organizes what you said; it never sets a price.'));
     assert(!/early access|acceso anticipado|Google Play|App Store|available now|ya disponible|download|descarga/i.test(text), 'no release claim');
     assert(!/\$\s?29\b|\$19\.99|\$49\.99|\/month|al mes|\/mes\b/.test(html), 'no plan price');
