@@ -286,13 +286,14 @@
       <h1>Talk the job.<br>Send the estimate <em>before you leave the driveway.</em></h1>
       <p class="sub">TalkEstimate turns your jobsite walkthrough into a priced, professional estimate your customer approves by text. Priced with <b>your</b> saved rates or your own amounts, never AI guesses.</p>
       <form class="wl-hero" id="join-top" data-waitlist data-form-name="waitlist_hero" aria-label="Join the waitlist">
-        <div class="wl-hero-status"><span class="dot" aria-hidden="true"></span>Not out yet · Coming to iPhone and Android</div>
+        <div class="wl-hero-status"><span class="dot" aria-hidden="true"></span>Coming to iPhone &amp; Android</div>
         <div class="wl-hero-row">
           <label for="top-email" class="sr-only">Your email address</label>
           <input type="email" id="top-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required />
           <input class="hp" type="text" name="te_hp_x" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <button type="submit" data-cta="hero_waitlist">Join the waitlist</button>
         </div>
+        <fieldset class="wl-phone"><legend class="sr-only">Your phone</legend><span class="wl-phone-label" aria-hidden="true">Your phone</span><label><input type="radio" name="phone_type" value="iphone" /><span>iPhone</span></label><label><input type="radio" name="phone_type" value="android" /><span>Android</span></label><label><input type="radio" name="phone_type" value="both" /><span>Both</span></label></fieldset>
         <div class="wl-msg" role="status" aria-live="polite"></div>
         <p class="wl-consent">By joining, you agree to our <a href="privacy.html">Privacy&nbsp;Policy</a>. No spam — we email you personally to get you set up.</p>
       </form>
@@ -304,7 +305,7 @@
         <span class="ps-note">14-day free trial when it opens, no card</span>
         <a href="#pricing" data-cta="hero_see_plans">See plans →</a>
       </div>
-      <div class="hero-note">Not released yet — coming to iPhone and Android · Built and tested on a real phone · <a href="es.html" style="color:var(--blue);font-weight:800">¿Hablas español? →</a></div>
+      <div class="hero-note">Coming to iPhone &amp; Android · Android test build running on a real phone · <a href="es.html" style="color:var(--blue);font-weight:800">¿Hablas español? →</a></div>
       <div class="checks">
         <div>Your prices, always</div>
         <div>Walkthroughs kept if signal drops</div>
@@ -493,7 +494,7 @@
     <p class="plans-note">When it opens: 14 days with everything turned on, no card. After that you stay on Free unless you choose a plan, and you're never charged without subscribing. No per-user pricing. Your estimates and records stay yours on every plan, even if you stop paying.</p>
     <div class="price-card" id="join">
       <div class="price-tag">WAITLIST</div>
-      <p style="margin-top:8px;color:var(--muted)">Not released yet — coming to iPhone and Android. Join the list and we'll set you up personally when it opens.</p>
+      <p style="margin-top:8px;color:var(--muted)">Coming to iPhone &amp; Android. Join the list and we'll set you up personally the day it opens.</p>
       <form class="wl-form" id="wl">
         <label for="wl-email" class="sr-only">Your email address</label>
         <input type="email" id="wl-email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required />
@@ -506,6 +507,8 @@
           <option>General / Remodel</option>
           <option>Other</option>
         </select>
+        <label for="wl-phone" class="sr-only">Your phone</label>
+        <select id="wl-phone" name="phone_type" aria-label="Your phone"><option value="">Your phone…</option><option value="iphone">iPhone</option><option value="android">Android</option><option value="both">Both</option></select>
         <input class="hp" type="text" id="wl-hp" name="te_hp_x" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div id="wl-ts"></div>
         <button type="submit" id="wl-btn">Join the waitlist</button>
@@ -636,6 +639,7 @@
       var payload = Object.assign({
         email: document.getElementById('wl-email').value,
         trade: document.getElementById('wl-trade').value,
+        phone_type: document.getElementById('wl-phone').value,
         company: document.getElementById('wl-hp').value
       }, attribution(), await gaIds());
       if (token) payload.turnstile_token = token;

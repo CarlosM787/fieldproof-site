@@ -22,7 +22,7 @@ for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
   });
 
   Deno.test(`${page}: the hero form collects nothing new`, () => {
-    assertEquals([...form.matchAll(/ name="([a-z_]+)"/g)].map((m) => m[1]).sort(), ['email', 'te_hp_x']);
+    assertEquals([...form.matchAll(/ name="([a-z_]+)"/g)].map((m) => m[1]).sort(), ['email', 'phone_type', 'phone_type', 'phone_type', 'te_hp_x']);
     assert(form.includes('<input type="email" id="top-email" name="email"') && form.includes(' required />'));
     assert(form.includes('<input class="hp" type="text" name="te_hp_x" tabindex="-1" autocomplete="off" aria-hidden="true" />'));
     assert(form.includes('<div class="wl-msg" role="status" aria-live="polite"></div>'));
@@ -33,7 +33,7 @@ for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
   });
 
   Deno.test(`${page}: honest status line (not out yet), same button words as every other waitlist button`, () => {
-    assert(es ? form.includes('Próximamente en iPhone y Android') : form.includes('Not out yet · Coming to iPhone and Android'));
+    assert(es ? form.includes('Llega pronto a iPhone y Android') : form.includes('Coming to iPhone &amp; Android'));
     assert(form.includes(es ? '<button type="submit" data-cta="hero_waitlist">Únete a la lista de espera</button>' : '<button type="submit" data-cta="hero_waitlist">Join the waitlist</button>'));
     assert(!/\d[\d,]* (contractors|contratistas|people|personas) (joined|se unieron)/i.test(hero), 'no signup counts claimed');
   });

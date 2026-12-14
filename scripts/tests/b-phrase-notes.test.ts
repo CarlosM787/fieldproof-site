@@ -1,6 +1,6 @@
 // Advisor pass 27 (11/10): the ES tools hub still said "Todavía sin lanzar · Android primero". Every CTA note now
-// carries Carlos's public state B wording, like the pages released 11/10: EN "Not released yet — coming to iPhone and Android",
-// ES "Todavía no disponible — pronto en iPhone y Android". (The FAQ answer "Android first: that's where the build runs…" is
+// carries Carlos's public state B wording, like the pages released 11/10: EN "Coming to iPhone &amp; Android",
+// ES "Llega pronto a iPhone y Android". (The FAQ answer "Android first: that's where the build runs…" is
 // about platform order, not release status, and stays.)
 import { assert } from 'jsr:@std/assert@1';
 
@@ -23,7 +23,7 @@ Deno.test('no page carries the old launch note; every Android CTA note uses the 
     assert(!h.includes('Todavía sin lanzar') && !h.includes('Not released yet · Android first'), `${f}: old launch note`);
     for (const m of h.matchAll(/<p class="note">([^<]*Android[^<]*)<\/p>/g)) {
       notes++;
-      assert(m[1].startsWith('Not released yet — coming to iPhone and Android') || m[1].startsWith('Todavía no disponible — pronto en iPhone y Android'), `${f}: ${m[1]}`);
+      assert(m[1].startsWith('Coming to iPhone &amp; Android') || m[1].startsWith('Llega pronto a iPhone y Android'), `${f}: ${m[1]}`);
     }
   }
   assert(notes >= 19, `checked ${notes} notes`);

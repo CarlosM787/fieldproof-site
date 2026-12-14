@@ -44,8 +44,8 @@ for (const pg of PAGES) {
       ? '<a class="btn" href="#join" data-cta="tool_nav_waitlist">Únete<span class="nav-more"> a la lista de espera</span></a>'
       : '<a class="btn" href="#join" data-cta="tool_nav_waitlist">Join<span class="nav-more"> the waitlist</span></a>'));
     assert(html.includes(pg.lang === 'es'
-      ? '<p class="note">Todavía no disponible — pronto en iPhone y Android · construida y probada en un teléfono real</p>'
-      : '<p class="note">Not released yet — coming to iPhone and Android · built and tested on a real phone</p>'));
+      ? '<p class="note">Llega pronto a iPhone y Android · sé de los primeros</p>'
+      : '<p class="note">Coming to iPhone &amp; Android · be first in line</p>'));
     const a = html.indexOf('<script src="/analytics.js" defer></script>');
     const w = html.indexOf('<script src="/assets/waitlist.js" defer></script>');
     const t = html.indexOf('<script type="module" src="/tools/assets/change-order-template.js"></script>');

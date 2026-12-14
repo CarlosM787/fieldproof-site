@@ -30,6 +30,12 @@
   };
 
   function track(evt, params) { if (window.teTrack) window.teTrack(evt, params); }
+  function phoneType(form) {
+    var r = form.querySelector('input[name="phone_type"]:checked');
+    if (r) return r.value;
+    var s = form.querySelector('select[name="phone_type"]');
+    return s ? s.value : '';
+  }
   function attribution() { try { return window.teAttribution ? window.teAttribution() : {}; } catch (e) { return {}; } }
   // The visitor's own analytics ids (only when analytics is running), so the SERVER can attach its confirmed "lead"
   // event to this visit. Nothing here is personal data; with analytics off this is just {}.
@@ -64,6 +70,8 @@
       var payload = Object.assign({
         email: email.value,
         trade: trade ? trade.value : '',
+        // iPhone / Android / Both (Carlos 12/13): a radio group in the hero, a select elsewhere; '' when not chosen.
+        phone_type: phoneType(form),
         company: trap ? trap.value : ''
       }, attribution(), await gaIds());
       // Only a message the SERVER sent is ever shown; a network failure (the browser's "Failed to fetch") or any

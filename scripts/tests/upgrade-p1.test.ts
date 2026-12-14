@@ -63,8 +63,49 @@ Deno.test('platform claim: every public page says iPhone and Android; no Android
   for (const p of ['index.html', 'es.html']) {
     const h = read(p);
     assert(h.includes('"operatingSystem": "Android, iOS"'), `${p} schema lists both systems`);
-    assert(/iPhone (and|y) Android/.test(h.slice(h.indexOf('wl-hero-status'), h.indexOf('wl-hero-status') + 200)), `${p} hero status names both`);
+    assert(/iPhone (and|&amp;|y) Android/.test(h.slice(h.indexOf('wl-hero-status'), h.indexOf('wl-hero-status') + 200)), `${p} hero status names both`);
     const hs = h.indexOf('<header class="hero">'); assert(hs > 0 && h.indexOf('</header>', hs) > hs, 'hero found');
     assert(!/App Store|Google Play|badge/i.test(h.slice(h.indexOf('<header class="hero">'), h.indexOf('</header>', h.indexOf('<header class="hero">')))), `${p}: no store names or badges in the hero`);
   }
+});
+
+// Carlos 12/13: "so people can sign up for both". Every waitlist form offers iPhone / Android / Both, optional, no default.
+Deno.test('phone choice: every waitlist form offers iPhone / Android / Both, optional, nothing preselected, and it is sent', () => {
+  const root = new URL('../../', import.meta.url);
+  const pages: string[] = [];
+  const walk = (dir: URL, rel: string) => {
+    for (const e of Deno.readDirSync(dir)) {
+      if (e.name.startsWith('.') || ['node_modules', 'scripts', '.cf-dist'].includes(e.name)) continue;
+      if (e.isDirectory) walk(new URL(`${e.name}/`, dir), `${rel}${e.name}/`);
+      else if (e.name.endsWith('.html')) pages.push(`${rel}${e.name}`);
+    }
+  };
+  walk(root, '');
+  let forms = 0;
+  for (const p of pages) {
+    const h = read(p);
+    for (const m of h.matchAll(/<form class="(wl-inline|wl-form|wl-hero)"[\s\S]*?<\/form>/g)) {
+      forms++;
+      const f = m[0];
+      const vals = [...f.matchAll(/name="phone_type"[^>]*value="([a-z]+)"|<option value="([a-z]+)">/g)].map((x) => x[1] ?? x[2]).filter(Boolean);
+      for (const v of ['iphone', 'android', 'both']) assert(vals.includes(v), `${p} ${m[1]}: ${v}`);
+      assert(f.includes('name="phone_type"'), `${p} ${m[1]}: has phone_type`);
+      assert(!/name="phone_type"[^>]*checked|<option value="(iphone|android|both)" selected/.test(f), `${p}: nothing preselected`);
+      assert(!/name="phone_type"[^>]*required/.test(f), `${p}: optional`);
+    }
+  }
+  assert(forms >= 30, `checked ${forms} forms`); // 2 hero + 2 home bottom + 27 tool/guide
+  const js = read('assets/waitlist.js');
+  assert(js.includes('phone_type: phoneType(form)') && js.includes('input[name="phone_type"]:checked') && js.includes('select[name="phone_type"]'));
+  for (const p of ['index.html', 'es.html']) assert(read(p).includes("phone_type: document.getElementById('wl-phone').value"), `${p} bottom card sends it`);
+});
+
+Deno.test('platform line is confident and honest: no "Not out yet" / "Not released yet", no store, no date', () => {
+  for (const p of ['index.html', 'es.html', 'support.html', 'account/index.html', 'es/cuenta/index.html']) {
+    const h = read(p);
+    assert(!/Not out yet|Not released yet —|Todavía no disponible —/.test(h), p);
+    assert(!/available now|download|descarga|disponible ya|App Store|Google Play|Play Store/i.test(h.replace(/<script[\s\S]*?<\/script>/g, '')), `${p}: no availability or store claim`);
+  }
+  assert(read('index.html').includes('<span class="dot" aria-hidden="true"></span>Coming to iPhone &amp; Android</div>'));
+  assert(read('es.html').includes('<span class="dot" aria-hidden="true"></span>Llega pronto a iPhone y Android</div>'));
 });

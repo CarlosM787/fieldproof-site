@@ -47,8 +47,8 @@ Deno.test('W-04: the Spanish FAQ makes no "perfectly" accuracy claim and claims 
 
 Deno.test('W-02: support says the app is not public yet before it points app users at the account page (EN+ES)', () => {
   const s = read('support.html').replace(/\s+/g, ' ');
-  const en = s.indexOf('TalkEstimate: Not released yet — coming to iPhone and Android.');
-  const es = s.indexOf('TalkEstimate: Todavía no disponible — pronto en iPhone y Android.');
+  const en = s.indexOf('TalkEstimate: Coming to iPhone &amp; Android.');
+  const es = s.indexOf('TalkEstimate: Llega pronto a iPhone y Android.');
   assert(en > 0 && en < s.indexOf('<a href="/account/">account page</a>'), 'EN status before the account link');
   assert(es > 0 && es < s.indexOf('<a href="/es/cuenta/">página de cuenta</a>'), 'ES status before the account link');
   // Public state B (D03): plans open at launch; testers see their plan on the account page.
@@ -65,7 +65,7 @@ Deno.test('W-19: the home pages use few em dashes in visible text (was 32 each);
     const html = read(p);
     const text = html.slice(html.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ');
     // Carlos's approved public-state phrase (11/10) keeps its dash and is not counted.
-    const n = (text.replace(/Not released yet — coming to iPhone and Android|Todavía no disponible — pronto en iPhone y Android/g, '').match(/—/g) ?? []).length;
+    const n = (text.replace(/Coming to iPhone &amp; Android|Llega pronto a iPhone y Android/g, '').match(/—/g) ?? []).length;
     assert(n <= 8, `${p}: ${n} em dashes in visible text`);
   }
 });

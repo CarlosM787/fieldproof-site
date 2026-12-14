@@ -29,7 +29,7 @@ for (const p of PAGES) {
     assert(form.includes('<div class="wl-msg" role="status" aria-live="polite"></div>'), 'announced message');
     assert(/<button type="submit" data-cta="[a-z0-9_]+_waitlist">/.test(form), 'submit keeps its CTA name');
     // No field beyond the home form's (no new data collection).
-    assertEquals([...form.matchAll(/ name="([a-z_]+)"/g)].map((m) => m[1]).sort(), ['email', 'te_hp_x', 'trade']);
+    assertEquals([...form.matchAll(/ name="([a-z_]+)"/g)].map((m) => m[1]).sort(), ['email', 'phone_type', 'te_hp_x', 'trade']);
     if (es) {
       assert(form.includes('>Únete a la lista de espera</button>'));
       assert(form.includes('Al unirte, aceptas nuestra <a href="/privacy.html">Política de Privacidad</a>. Sin spam — te escribimos personalmente para configurarte.'));
