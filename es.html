@@ -278,6 +278,7 @@
           <button type="submit" data-cta="hero_waitlist">Únete a la lista de espera</button>
         </div>
         <fieldset class="wl-phone"><legend class="sr-only">Tu teléfono</legend><span class="wl-phone-label" aria-hidden="true">Tu teléfono</span><label><input type="radio" name="phone_type" value="iphone" /><span>iPhone</span></label><label><input type="radio" name="phone_type" value="android" /><span>Android</span></label><label><input type="radio" name="phone_type" value="both" /><span>Ambos</span></label></fieldset>
+        <ul class="wl-get" aria-label="Lo que recibes"><li>Te avisamos por correo cuando abra. Sin spam.</li><li>Te configuramos con tus propias tarifas.</li><li>Lista gratis para revisar tus estimados, al instante.</li></ul>
         <div class="wl-msg" role="status" aria-live="polite"></div>
         <p class="wl-consent">Al unirte, aceptas nuestra <a href="privacy.html">Política de Privacidad</a>. Sin spam — te escribimos personalmente para configurarte.</p>
       </form>
@@ -646,6 +647,7 @@
         if (!data || data.ok !== true) throw new Error('failed');
         msg.className = 'wl-msg ok';
         msg.textContent = '✓ ¡Listo! Te escribimos personalmente para configurarte.';
+        if (window.teChecklistLink) window.teChecklistLink(msg);
         form.reset();
         // No "success" event is sent from the browser. The server answers the same {ok:true} for a new lead, a
         // duplicate and a bot-trap hit (so nobody can learn who is on the list), so the page cannot know a lead

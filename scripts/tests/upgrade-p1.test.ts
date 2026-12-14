@@ -12,7 +12,7 @@ Deno.test('privacy: Cloudflare Web Analytics is disclosed in EN and ES, cookiele
   // Advisor 292: never understate what it reports.
   assert(!/only tells us how many times|solo nos dice cuántas veces/.test(p));
   assert(p.includes('También contamos las visitas con Cloudflare Web Analytics. Nos muestra totales: vistas de cada página, la velocidad de carga, y de qué sitio, país y tipo de dispositivo llegaron. <b>No usa cookies</b>'));
-  assert(p.includes('Last updated: December 13, 2026') && p.includes('Última actualización: 13 de diciembre de 2026'));
+  assert(p.includes('Last updated: December 14, 2026') && p.includes('Última actualización: 14 de diciembre de 2026'));
   // The Google Analytics consent wording is untouched.
   assert(p.includes('Google Analytics only runs after you tap "Allow"'));
 });
@@ -142,4 +142,49 @@ Deno.test('phone choice reads iPhone, Android, Both / Ambos; a real Join button 
     const v = h.slice(h.indexOf('<section id="video"'), h.indexOf('</section>', h.indexOf('<section id="video"')));
     assert(v.includes(`href="#join" data-cta="video_waitlist">${cta}</a>`), f);
   }
+});
+
+// Option B (Carlos 12/14, 40_WHAT_YOU_GET_AND_WELCOME.md; Advisor 294 FIX 1): what you get, the checklist right away,
+// the unsubscribe page, and the privacy sentence.
+Deno.test('option B: three honest "what you get" lines under the hero pills, EN + ES', () => {
+  const en = read('index.html'), es = read('es.html');
+  assert(en.includes('<ul class="wl-get" aria-label="What you get"><li>We email you when it opens. No spam.</li><li>Personal setup with your own rates.</li><li>Free printable estimate checklist, right away.</li></ul>'));
+  assert(es.includes('<ul class="wl-get" aria-label="Lo que recibes"><li>Te avisamos por correo cuando abra. Sin spam.</li><li>Te configuramos con tus propias tarifas.</li><li>Lista gratis para revisar tus estimados, al instante.</li></ul>'));
+  for (const h of [en, es]) {
+    assert(h.indexOf('class="wl-get"') > h.indexOf('id="join-top"') && h.indexOf('class="wl-get"') < h.indexOf('class="wl-consent"'), 'inside the hero form, after the button');
+    assertEquals(h.split('class="wl-get"').length, 2, 'hero only');
+    assert(!/One email when it opens|Un correo cuando abra/.test(h), 'Advisor 294 FIX 1');
+  }
+});
+
+Deno.test('option B: the checklist is offered the moment a signup is received (every form), and both PDFs exist (1 page)', () => {
+  const js = read('assets/waitlist.js');
+  assert(js.includes("a.href = ES ? '/assets/checklist-es.pdf' : '/assets/checklist-en.pdf';"));
+  assert(js.includes('msg.textContent = T.ok;\n        window.teChecklistLink(msg);') || js.includes('msg.textContent = T.ok;\r\n        window.teChecklistLink(msg);'));
+  for (const f of ['index.html', 'es.html']) assert(read(f).includes('if (window.teChecklistLink) window.teChecklistLink(msg);'), f);
+  for (const l of ['en', 'es']) {
+    const pdf = Deno.readFileSync(new URL(`../../assets/checklist-${l}.pdf`, import.meta.url));
+    assert(pdf.length > 20_000 && pdf.length < 300_000, `${l} size`);
+    const pages = new TextDecoder('latin1').decode(pdf).match(/\/Type\s*\/Page[^s]/g) ?? [];
+    assertEquals(pages.length, 1, `${l} one page`);
+    const src = read(`scripts/checklist/checklist-${l}.html`).replace(/<style>[\s\S]*?<\/style>/, '');
+    assert(!/ganancia|guarantee|garantizado|#1\b|\bbest\b/i.test(src.replace(/Garantía, si la das|Warranty, if you give one/g, '')), `${l} honest`);
+  }
+});
+
+Deno.test('unsubscribe page: noindex, no referrer, no analytics, token stripped from the URL, POST only to our API', () => {
+  const u = read('unsubscribe.html');
+  for (const s of ['<meta name="robots" content="noindex, nofollow" />', '<meta name="referrer" content="no-referrer" />',
+    "connect-src https://api.talkestimate.com;", "history.replaceState(null, '', location.pathname", "method: 'POST'",
+    'https://api.talkestimate.com/functions/v1/unsubscribe']) assert(u.includes(s), s);
+  assert(!/analytics\.js|googletagmanager|cloudflareinsights/.test(u), 'no analytics');
+  const h = read('_headers');
+  assert(/\/unsubscribe\.html\r?\n  ! Referrer-Policy\r?\n  X-Robots-Tag: noindex, nofollow\r?\n  Cache-Control: no-store\r?\n  Referrer-Policy: no-referrer/.test(h));
+  assert(!read('sitemap.xml').includes('unsubscribe'), 'not in the sitemap');
+});
+
+Deno.test('privacy: the welcome email and one-click unsubscribe are disclosed, EN + ES', () => {
+  const p = read('privacy.html');
+  assert(p.includes('When you join, we send you one welcome email with a printable estimate checklist, and later we email you when TalkEstimate opens. Every email has a one-click unsubscribe link.'));
+  assert(p.includes('Cuando te unes, te enviamos un correo de bienvenida con una lista para revisar estimados, y después te escribimos cuando TalkEstimate abra. Cada correo trae un enlace para darte de baja con un clic.'));
 });

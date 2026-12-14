@@ -17,6 +17,14 @@
   Referrer-Policy: no-referrer
   Content-Security-Policy: default-src 'none'; script-src 'sha256-kBTIBpHiVJJC2d1iJy44VkkOwURNydpjtQwQZcWBTQ4=' 'sha256-RStRy5yTiKlLMAd5Yhsw6lEKuwnGlz/VQNJyeGUnoKs='; style-src 'unsafe-inline'; img-src 'self' https: data:; connect-src https://api.talkestimate.com https://zjggusmqgzvbfxwbvmsu.supabase.co; base-uri 'none'; form-action 'none'; frame-ancestors 'self'
 
+# Unsubscribe page (welcome email, migration 036): the link carries a private token. Never indexed, never cached,
+# never sent on as a referrer. Its own meta CSP allows only its inline script and the API (no analytics).
+/unsubscribe.html
+  ! Referrer-Policy
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+  Referrer-Policy: no-referrer
+
 # Account page: Supabase sign-in + plan; Stripe Checkout/Portal are navigations (not CSP). Never indexed or cached.
 /account/
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.talkestimate.com https://zjggusmqgzvbfxwbvmsu.supabase.co; base-uri 'self'; form-action 'self'; frame-ancestors 'self'

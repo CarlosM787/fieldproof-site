@@ -36,6 +36,18 @@
     var s = form.querySelector('select[name="phone_type"]');
     return s ? s.value : '';
   }
+  // Option B (Carlos 12/14): the printable estimate checklist is offered the moment a signup is received, so
+  // "right away" holds even when the welcome email is capped or delayed. Built with DOM nodes only (no HTML strings).
+  window.teChecklistLink = function (msg) {
+    var a = document.createElement('a');
+    a.href = ES ? '/assets/checklist-es.pdf' : '/assets/checklist-en.pdf';
+    a.className = 'wl-ck';
+    a.setAttribute('data-cta', 'checklist_download');
+    a.textContent = ES ? 'Descarga tu lista para revisar estimados (PDF) →' : 'Get your printable estimate checklist (PDF) →';
+    msg.appendChild(document.createElement('br'));
+    msg.appendChild(a);
+  };
+
   function attribution() { try { return window.teAttribution ? window.teAttribution() : {}; } catch (e) { return {}; } }
   // The visitor's own analytics ids (only when analytics is running), so the SERVER can attach its confirmed "lead"
   // event to this visit. Nothing here is personal data; with analytics off this is just {}.
@@ -95,6 +107,7 @@
         if (!data || data.ok !== true) throw new Error('failed');
         msg.className = 'wl-msg ok';
         msg.textContent = T.ok;
+        window.teChecklistLink(msg);
         form.reset();
       } catch (err) {
         msg.className = 'wl-msg err';

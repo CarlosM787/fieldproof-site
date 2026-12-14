@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unsubscribe — TalkEstimate</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- The link carries a private token: never send it on as a referrer, and run no analytics or third-party script here. -->
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; connect-src https://api.talkestimate.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg" />
+  <style>
+    :root { --blue: #1D4ED8; --blue-dark: #1E40AF; --ink: #101828; --muted: #475467; }
+    * { box-sizing: border-box; margin: 0; }
+    body { font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: var(--ink);
+      min-height: 100vh; display: flex; flex-direction: column;
+      background: linear-gradient(180deg, #EFF6FF 0%, #fff 90%); text-align: center; }
+    main { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .card { max-width: 460px; width: 100%; }
+    .logo { font-weight: 800; font-size: 22px; } .logo span { color: var(--blue); }
+    h1 { font-size: 26px; font-weight: 800; margin-top: 18px; }
+    p { color: var(--muted); font-size: 17px; margin-top: 12px; line-height: 1.6; }
+    button { background: var(--blue); color: #fff; font: inherit; font-weight: 800; border: 0; cursor: pointer;
+      padding: 16px 30px; border-radius: 14px; font-size: 17px; margin-top: 26px; }
+    button:hover { background: var(--blue-dark); } button[disabled] { opacity: .6; cursor: default; }
+    .msg { font-weight: 700; margin-top: 18px; min-height: 1.6em; }
+    .msg.ok { color: #15803D; } .msg.err { color: #B91C1C; }
+    .sub { margin-top: 22px; font-size: 14px; } .sub a { color: var(--blue); font-weight: 700; text-decoration: none; }
+    footer { padding: 12px 24px 20px; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+  <div class="card">
+    <div class="logo">Talk<span>Estimate</span></div>
+    <h1 id="h">Unsubscribe from TalkEstimate email</h1>
+    <p id="p">Press the button and we'll stop emailing you. You can join again any time.</p>
+    <button type="button" id="go">Unsubscribe</button>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="sub"><a href="/" id="home">Back to TalkEstimate</a> · <a href="mailto:support@talkestimate.com" id="help">Contact support</a></div>
+  </div>
+  </main>
+  <footer>TalkEstimate · Morales Labs</footer>
+  <script>
+  (function () {
+    'use strict';
+    var q = new URLSearchParams(location.search);
+    var token = q.get('t') || '';
+    var ES = q.get('l') === 'es';
+    // Take the token out of the address bar (and history) straight away.
+    try { history.replaceState(null, '', location.pathname + (ES ? '?l=es' : '')); } catch (e) {}
+    var T = ES ? {
+      h: 'Darte de baja del correo de TalkEstimate', p: 'Presiona el botón y dejaremos de escribirte. Puedes volver a unirte cuando quieras.',
+      go: 'Darme de baja', ok: '✓ Listo. No te enviaremos más correos.', err: 'Algo salió mal. Inténtalo otra vez o escribe a support@talkestimate.com.',
+      bad: 'Este enlace no está completo. Escribe a support@talkestimate.com y te damos de baja.', home: 'Volver a TalkEstimate', help: 'Contactar soporte', lang: 'es'
+    } : {
+      h: 'Unsubscribe from TalkEstimate email', p: "Press the button and we'll stop emailing you. You can join again any time.",
+      go: 'Unsubscribe', ok: "✓ Done. We won't email you again.", err: 'Something went wrong. Try again, or email support@talkestimate.com.',
+      bad: "This link isn't complete. Email support@talkestimate.com and we'll unsubscribe you.", home: 'Back to TalkEstimate', help: 'Contact support', lang: 'en'
+    };
+    document.documentElement.lang = T.lang;
+    document.getElementById('h').textContent = T.h;
+    document.getElementById('p').textContent = T.p;
+    document.getElementById('home').textContent = T.home;
+    if (ES) document.getElementById('home').setAttribute('href', '/es.html');
+    document.getElementById('help').textContent = T.help;
+    var btn = document.getElementById('go'), msg = document.getElementById('msg');
+    btn.textContent = T.go;
+    if (!/^[0-9a-f-]{36}$/i.test(token)) { btn.disabled = true; msg.className = 'msg err'; msg.textContent = T.bad; return; }
+    btn.addEventListener('click', function () {
+      btn.disabled = true; msg.className = 'msg'; msg.textContent = '…';
+      fetch('https://api.talkestimate.com/functions/v1/unsubscribe', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ t: token })
+      }).then(function (r) { return r.json().catch(function () { return null; }).then(function (d) {
+        if (!r.ok || !d || d.ok !== true) throw new Error('failed');
+        msg.className = 'msg ok'; msg.textContent = T.ok; btn.style.display = 'none';
+      }); }).catch(function () { btn.disabled = false; msg.className = 'msg err'; msg.textContent = T.err; });
+    });
+  })();
+  </script>
+</body>
+</html>
