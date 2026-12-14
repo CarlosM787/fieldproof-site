@@ -8,8 +8,10 @@ const read = (p: string) => Deno.readTextFileSync(new URL(`../../${p}`, import.m
 
 Deno.test('privacy: Cloudflare Web Analytics is disclosed in EN and ES, cookieless, and the page date moved', () => {
   const p = read('privacy.html');
-  assert(p.includes('We also count page views with Cloudflare Web Analytics. It uses <b>no cookies</b>'));
-  assert(p.includes('También contamos las visitas a cada página con Cloudflare Web Analytics. <b>No usa cookies</b>'));
+  assert(p.includes('We also count visits with Cloudflare Web Analytics. It shows us totals: page views, page-load speed, and which site, country and type of device visits came from. It uses <b>no cookies</b>'));
+  // Advisor 292: never understate what it reports.
+  assert(!/only tells us how many times|solo nos dice cuántas veces/.test(p));
+  assert(p.includes('También contamos las visitas con Cloudflare Web Analytics. Nos muestra totales: vistas de cada página, la velocidad de carga, y de qué sitio, país y tipo de dispositivo llegaron. <b>No usa cookies</b>'));
   assert(p.includes('Last updated: December 13, 2026') && p.includes('Última actualización: 13 de diciembre de 2026'));
   // The Google Analytics consent wording is untouched.
   assert(p.includes('Google Analytics only runs after you tap "Allow"'));
