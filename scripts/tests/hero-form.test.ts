@@ -22,7 +22,8 @@ for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
   });
 
   Deno.test(`${page}: the hero form collects nothing new`, () => {
-    assertEquals([...form.matchAll(/ name="([a-z_]+)"/g)].map((m) => m[1]).sort(), ['email', 'phone_type', 'phone_type', 'phone_type', 'te_hp_x']);
+    // 2026-12-21 (SalsaCoach lesson, mockup v3): email only up front; the phone question stays in the bottom form.
+    assertEquals([...form.matchAll(/ name="([a-z_]+)"/g)].map((m) => m[1]).sort(), ['email', 'te_hp_x']);
     assert(form.includes('<input type="email" id="top-email" name="email"') && form.includes(' required />'));
     assert(form.includes('<input class="hp" type="text" name="te_hp_x" tabindex="-1" autocomplete="off" aria-hidden="true" />'));
     assert(form.includes('<div class="wl-msg" role="status" aria-live="polite"></div>'));

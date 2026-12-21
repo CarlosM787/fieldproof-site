@@ -86,7 +86,9 @@ Deno.test('phone choice: every waitlist form offers iPhone / Android / Both, opt
   let forms = 0;
   for (const p of pages) {
     const h = read(p);
-    for (const m of h.matchAll(/<form class="(wl-inline|wl-form|wl-hero)"[\s\S]*?<\/form>/g)) {
+    // 2026-12-21 (SalsaCoach lesson, mockup v3): the hero form is email only; every other form keeps the phone choice.
+    for (const hf of h.matchAll(/<form class="wl-hero"[\s\S]*?<\/form>/g)) assert(!hf[0].includes('phone_type'), `${p}: hero is email only`);
+    for (const m of h.matchAll(/<form class="(wl-inline|wl-form)"[\s\S]*?<\/form>/g)) {
       forms++;
       const f = m[0];
       const vals = [...f.matchAll(/name="phone_type"[^>]*value="([a-z]+)"|<option value="([a-z]+)">/g)].map((x) => x[1] ?? x[2]).filter(Boolean);
@@ -96,7 +98,7 @@ Deno.test('phone choice: every waitlist form offers iPhone / Android / Both, opt
       assert(!/name="phone_type"[^>]*required/.test(f), `${p}: optional`);
     }
   }
-  assert(forms >= 30, `checked ${forms} forms`); // 2 hero + 2 home bottom + 27 tool/guide
+  assert(forms >= 28, `checked ${forms} forms`); // 2 home bottom + 27 tool/guide (the 2 hero forms are email only)
   const js = read('assets/waitlist.js');
   assert(js.includes('phone_type: phoneType(form)') && js.includes('input[name="phone_type"]:checked') && js.includes('select[name="phone_type"]'));
   for (const p of ['index.html', 'es.html']) assert(read(p).includes("phone_type: document.getElementById('wl-phone').value"), `${p} bottom card sends it`);
@@ -138,7 +140,7 @@ Deno.test('phone choice reads iPhone, Android, Both / Ambos; a real Join button 
     assert(!h.includes('Los dos<'), f);
     const order = [...h.matchAll(/value="(iphone|android|both)"/g)].map((m) => m[1]).join(',');
     assert(/^(iphone,android,both,?)+$/.test(order + ','), `${f} order ${order}`);
-    assert(h.includes(`<span>${both}</span>`) && h.includes(`<option value="both">${both}</option>`), f);
+    assert(h.includes(`<option value="both">${both}</option>`), f); // the hero pills left with the email-only hero (2026-12-21)
     const v = h.slice(h.indexOf('<section id="video"'), h.indexOf('</section>', h.indexOf('<section id="video"')));
     assert(v.includes(`href="#join" data-cta="video_waitlist">${cta}</a>`), f);
   }
