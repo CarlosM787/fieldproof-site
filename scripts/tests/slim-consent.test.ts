@@ -18,3 +18,9 @@ Deno.test('home pages hide the header waitlist button on phones (the email box i
     assert(h.includes('@media (max-width: 720px) { .hero .eyebrow { display: none; } .hero .sub { font-size: 17px; } a.btn[data-cta^="nav_get"] { display: none; } }'), p);
   }
 });
+
+Deno.test('"No ads" stays true: GA runs with Google Signals and ad personalisation off', () => {
+  const js = read('analytics.js');
+  assert(js.includes('allow_google_signals: false') && js.includes('allow_ad_personalization_signals: false'));
+  assert(!/allow_google_signals: true|allow_ad_personalization_signals: true/.test(js));
+});
