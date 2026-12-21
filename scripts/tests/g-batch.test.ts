@@ -343,8 +343,10 @@ Deno.test('CLS: every page that loads analytics.js reserves the band space in <h
     assert(h.includes("setTimeout(function(){document.documentElement.classList.remove('te-ask')},6000)"), `${p}: never stuck if analytics.js is blocked`);
   }
   const css = read('assets/brand/brand.css');
-  assert(css.includes('html.te-ask body::before { content: ""; display: block; height: 153px; background: #101828; }'));
-  assert(css.includes('@media (min-width: 768px) { html.te-ask body::before { height: 64px; } html.te-ask[lang="es"] body::before { height: 81px; } }'));
+  // 2026-12-21 slim band: heights measured per 1px width (300-1400); one row (56px) from 439px EN / 487px ES.
+  assert(css.includes('html.te-ask body::before { content: ""; display: block; height: 135px; background: #101828; }'));
+  assert(css.includes('@media (min-width: 363px) { html.te-ask body::before { height: 65px; } }'));
+  assert(css.includes('@media (min-width: 487px) { html.te-ask[lang="es"] body::before { height: 56px; } }'));
 });
 
 Deno.test('CLS: analytics.js clears the reserved space in the same task it inserts the band, and also when it will not ask', () => {

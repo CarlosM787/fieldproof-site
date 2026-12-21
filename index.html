@@ -73,7 +73,7 @@
     .hero-ctas { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
     .hero-note { margin-top: 14px; color: var(--muted); font-size: 14px; }
     /* 2026-12-21 first screen: on phones the eyebrow hides; brand.css puts the sample right under the email box. */
-    @media (max-width: 720px) { .hero .eyebrow { display: none; } .hero .sub { font-size: 17px; } }
+    @media (max-width: 720px) { .hero .eyebrow { display: none; } .hero .sub { font-size: 17px; } a.btn[data-cta^="nav_get"] { display: none; } }
     .checks { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; font-weight: 600; color: var(--ink); }
     .checks div::before { content: "✓ "; color: var(--green); font-weight: 800; }
 

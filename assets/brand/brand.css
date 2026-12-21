@@ -215,14 +215,18 @@ nav .nav-links a.btn { white-space: nowrap; }
 /* Analytics band: the space it will take, reserved before first paint on a first visit (html.te-ask is set by each page's
    inline head line and cleared by analytics.js in the same frame it inserts the band). Heights = the band's measured
    height at each width, EN and ES (2026-11-10), so the content below never jumps (CLS). */
-html.te-ask body::before { content: ""; display: block; height: 153px; background: #101828; }
-@media (min-width: 360px) { html.te-ask body::before { height: 133px; } html.te-ask[lang="es"] body::before { height: 153px; } }
-@media (min-width: 375px) { html.te-ask[lang="es"] body::before { height: 133px; } }
-@media (min-width: 480px) { html.te-ask body::before { height: 113px; } html.te-ask[lang="es"] body::before { height: 133px; } }
-@media (min-width: 600px) { html.te-ask body::before { height: 81px; } html.te-ask[lang="es"] body::before { height: 101px; } }
-@media (min-width: 640px) { html.te-ask[lang="es"] body::before { height: 81px; } }
-@media (min-width: 768px) { html.te-ask body::before { height: 64px; } html.te-ask[lang="es"] body::before { height: 81px; } }
-@media (min-width: 1024px) { html.te-ask[lang="es"] body::before { height: 64px; } }
+/* 2026-12-21 slim band: heights measured at every 1px width, 300-1400 (Segoe UI); one row from 439px (EN) / 487px (ES). */
+html.te-ask body::before { content: ""; display: block; height: 135px; background: #101828; } html.te-ask[lang="es"] body::before { height: 152px; }
+@media (min-width: 306px) { html.te-ask body::before { height: 117px; } }
+@media (min-width: 308px) { html.te-ask body::before { height: 100px; } html.te-ask[lang="es"] body::before { height: 135px; } }
+@media (min-width: 332px) { html.te-ask[lang="es"] body::before { height: 117px; } }
+@media (min-width: 334px) { html.te-ask body::before { height: 82px; } }
+@media (min-width: 349px) { html.te-ask[lang="es"] body::before { height: 100px; } }
+@media (min-width: 360px) { html.te-ask[lang="es"] body::before { height: 82px; } }
+@media (min-width: 363px) { html.te-ask body::before { height: 65px; } }
+@media (min-width: 409px) { html.te-ask[lang="es"] body::before { height: 65px; } }
+@media (min-width: 439px) { html.te-ask body::before { height: 56px; } }
+@media (min-width: 487px) { html.te-ask[lang="es"] body::before { height: 56px; } }
 @media print { html.te-ask body::before { display: none; } }
 
 /* IG bio-link work order (12/13): the waitlist form sits in the hero, above the fold on a phone. Same endpoint and

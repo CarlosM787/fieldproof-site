@@ -219,12 +219,13 @@
   // An in-page band, NOT a floating overlay: it sits in the page flow above the menu, so it can never cover the main
   // button, a calculator field, the result or the waitlist button, at any screen size or scroll position (Cocoteo's
   // D3 lesson: a fixed bottom bar covered the Play buttons on phones). "No thanks" is the same size as "Allow".
+  // 2026-12-21: slim one-row band (short question + Privacy link + two equal buttons) so the home sample shows on screen 1.
   // Reopened from "Analytics settings", it appears right above that link.
   var TXT = {
-    en: { q: 'Can we count this visit with Google Analytics? It uses cookies to see which pages and tools get used. No ads, and nothing you type.',
+    en: { q: 'Count this visit with Google Analytics? It uses cookies. No ads.',
           allow: 'Allow', deny: 'No thanks', more: 'Privacy', label: 'Analytics choice', footer: 'Analytics settings',
           now: { granted: 'Now: allowed.', denied: 'Now: not allowed.' } },
-    es: { q: '¿Podemos contar esta visita con Google Analytics? Usa cookies para ver qué páginas y herramientas se usan. Sin anuncios y nada de lo que escribes.',
+    es: { q: '¿Contamos esta visita con Google Analytics? Usa cookies. Sin anuncios.',
           allow: 'Permitir', deny: 'No, gracias', more: 'Privacidad', label: 'Elección de analítica', footer: 'Configurar analítica',
           now: { granted: 'Ahora: permitido.', denied: 'Ahora: no permitido.' } }
   };
@@ -256,13 +257,13 @@
     bar.setAttribute('aria-label', t.label);
     bar.style.cssText = 'position:static;background:#101828;color:#fff;font:14px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif';
     var inner = document.createElement('div');
-    inner.style.cssText = 'max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center';
-    var p = document.createElement('p'); p.style.cssText = 'margin:0;flex:1 1 300px;color:#fff;font:inherit';
+    inner.style.cssText = 'max-width:1100px;margin:0 auto;padding:6px 12px;display:flex;flex-wrap:nowrap;gap:8px;align-items:center';
+    var p = document.createElement('p'); p.style.cssText = 'margin:0;flex:1 1 auto;min-width:0;color:#fff;font:13px/1.35 -apple-system,"Segoe UI",Roboto,Arial,sans-serif';
     p.appendChild(document.createTextNode(t.q + ' ' + (consent ? t.now[consent] + ' ' : '')));
     var a = document.createElement('a'); a.href = '/privacy.html'; a.textContent = t.more; a.style.cssText = 'color:#93C5FD;text-decoration:underline'; p.appendChild(a);
-    var btns = document.createElement('div'); btns.style.cssText = 'display:flex;gap:8px;flex:0 0 auto';
+    var btns = document.createElement('div'); btns.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;flex:0 0 auto';
     var b1 = document.createElement('button'), b2 = document.createElement('button');
-    [b1, b2].forEach(function (b) { b.type = 'button'; b.style.cssText = 'min-height:44px;min-width:112px;padding:0 16px;border-radius:10px;font:700 15px/1 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;border:2px solid #fff'; });
+    [b1, b2].forEach(function (b) { b.type = 'button'; b.style.cssText = 'min-height:44px;min-width:76px;padding:0 10px;border-radius:10px;font:700 14px/1 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;cursor:pointer;border:2px solid #fff'; });
     b1.textContent = t.allow; b1.style.background = '#fff'; b1.style.color = '#101828';
     b2.textContent = t.deny; b2.style.background = 'transparent'; b2.style.color = '#fff';
     b1.addEventListener('click', function () { choose('granted'); });
