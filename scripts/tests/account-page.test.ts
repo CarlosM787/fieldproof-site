@@ -4,7 +4,7 @@
 
 import { assert, assertEquals, assertFalse } from 'jsr:@std/assert@1';
 
-const read = (p: string) => Deno.readTextFileSync(new URL(`../../${p}`, import.meta.url));
+const read = (p: string) => Deno.readTextFileSync(new URL(`../../${p}`, import.meta.url)).replace(/\r\n/g, '\n'); // Windows checkouts are CRLF
 const EN = read('account/index.html');
 const ES = read('es/cuenta/index.html');
 const JS = read('assets/account.js');
