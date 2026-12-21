@@ -18,11 +18,11 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:image" content="https://talkestimate.com/assets/og/og-home-es.png" />
   <meta property="og:url" content="https://talkestimate.com/es.html" />
-  <meta property="og:title" content="TalkEstimate — Envía el estimado antes de irte de la casa del cliente" />
+  <meta property="og:title" content="TalkEstimate — Habla el trabajo. Revisa el estimado." />
   <meta property="og:description" content="Habla el trabajo en la obra — en español. Recibe un estimado profesional que tu cliente aprueba por texto. Tus precios, nunca inventados por la IA." />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://talkestimate.com/assets/og/og-home-es.png" />
-  <meta name="twitter:title" content="TalkEstimate — Envía el estimado antes de irte de la casa del cliente" />
+  <meta name="twitter:title" content="TalkEstimate — Habla el trabajo. Revisa el estimado." />
   <meta name="twitter:description" content="Habla el trabajo en la obra — en español. Tus precios, nunca inventados por la IA." />
   <style>
     :root {
@@ -69,6 +69,8 @@
     .hero .sub { font-size: 19px; color: var(--muted); margin-top: 18px; max-width: 520px; }
     .hero-ctas { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
     .hero-note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    /* 2026-12-21 first screen (Carlos; Advisor 346): on phones the eyebrow hides; brand.css puts the sample right under the email box. */
+    @media (max-width: 720px) { .hero .eyebrow { display: none; } .hero .sub { font-size: 17px; } }
     .checks { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; font-weight: 600; color: var(--ink); }
     .checks div::before { content: "✓ "; color: var(--green); font-weight: 800; }
     .phone-col { display: flex; justify-content: center; }
@@ -267,8 +269,8 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="eyebrow">IMPULSADO POR IA. CON TUS PRECIOS.</div>
-      <h1>Habla el trabajo.<br>Envía el estimado <em>antes de irte de la casa del cliente.</em></h1>
-      <p class="sub">TalkEstimate convierte tu recorrido hablado (<b>en español o inglés</b>) en un estimado profesional que tu cliente aprueba por texto. Con <b>tus</b> precios, nunca inventados por la IA.</p>
+      <h1>Habla el trabajo.<br><em>Revisa el estimado.</em></h1>
+      <p class="sub">Graba tu recorrido (<b>en español o inglés</b>). Cuando paras, TalkEstimate lista el trabajo y le pone precio con <b>tus</b> tarifas, nunca inventadas por la IA.</p>
       <form class="wl-hero" id="join-top" data-waitlist data-form-name="waitlist_hero" aria-label="Únete a la lista de espera">
         <div class="wl-hero-status"><span class="cap">Próximamente en</span> <b>iPhone y Android</b></div>
         <div class="wl-hero-row">
@@ -278,9 +280,8 @@
           <button type="submit" data-cta="hero_waitlist">Únete a la lista de espera</button>
         </div>
         <fieldset class="wl-phone"><legend class="sr-only">Tu teléfono</legend><span class="wl-phone-label" aria-hidden="true">Tu teléfono</span><label><input type="radio" name="phone_type" value="iphone" /><span>iPhone</span></label><label><input type="radio" name="phone_type" value="android" /><span>Android</span></label><label><input type="radio" name="phone_type" value="both" /><span>Ambos</span></label></fieldset>
-        <ul class="wl-get" aria-label="Lo que recibes"><li>Te avisamos por correo cuando abra. Sin spam.</li><li>Te configuramos con tus propias tarifas.</li><li>Lista gratis para revisar tus estimados, al instante.</li></ul>
         <div class="wl-msg" role="status" aria-live="polite"></div>
-        <p class="wl-consent">Al unirte, aceptas nuestra <a href="privacy.html">Política de Privacidad</a>. Sin spam — te escribimos personalmente para configurarte.</p>
+        <p class="wl-consent">Lista gratis para revisar tus estimados, al instante. Te escribimos para configurarte con tus tarifas, y cuando abra. Sin spam. Al unirte, aceptas nuestra <a href="privacy.html">Política de Privacidad</a>.</p>
       </form>
       <div class="hero-links"><a href="#demo" data-cta="hero_see_demo">Míralo en acción ↓</a></div>
       <div class="price-strip" aria-label="Precio cuando abra">
@@ -301,7 +302,7 @@
       <figure class="proof">
         <div class="proof-tag">🎙 Tú, en la obra · 20 segundos</div>
         <blockquote class="proof-quote">"La habitación principal, doce por catorce, techos de ocho pies. Dos manos de pintura en las paredes. Hay tres agujeritos de clavo que reparar. Y quieren cambiar la puerta del clóset. La tengo que ir a comprar."</blockquote>
-        <div class="proof-arrow"><span aria-hidden="true">↓</span> Con tus tarifas guardadas</div>
+        <div class="proof-arrow"><span aria-hidden="true">↓</span> Cuando paras: con tus tarifas guardadas</div>
         <div class="proof-li"><span>Pintura interior (2 manos) · 416 pies²</span><b>$673.92</b></div>
         <div class="proof-li"><span>Parche de drywall (chico) · 3</span><b>$100.80</b></div>
         <div class="proof-li"><span>Instalación de puerta · 1</span><b>$120.00</b></div>

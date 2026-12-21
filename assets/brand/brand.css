@@ -183,9 +183,10 @@ nav .nav-links a.btn { white-space: nowrap; }
   .hero-copy h1 { order: 2; }
   .hero-copy .sub { order: 3; margin-top: 14px; }
   .hero-copy .wl-hero { order: 4; }
-  .hero-copy .hero-links { order: 5; }
-  .hero-copy .price-strip { order: 6; }
-  .proof-col { order: 7; margin: 26px 0 6px; }
+  /* 2026-12-21 first screen (Carlos; Advisor 346): the sample comes right after the email box on phones. */
+  .proof-col { order: 5; margin: 22px 0 6px; }
+  .hero-copy .hero-links { order: 6; margin-top: 14px; }
+  .hero-copy .price-strip { order: 7; }
   .hero-copy .hero-note { order: 8; }
   .hero-copy .checks { order: 9; }
   .proof { padding: 18px 16px 14px; }

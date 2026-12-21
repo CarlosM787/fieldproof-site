@@ -19,10 +19,10 @@
   <meta property="og:locale:alternate" content="es_MX" />
   <meta property="og:image" content="https://talkestimate.com/assets/og/og-home-en.png" />
   <meta property="og:url" content="https://talkestimate.com/" />
-  <meta property="og:title" content="TalkEstimate — Send the estimate before you leave the driveway" />
+  <meta property="og:title" content="TalkEstimate — Talk the job. Review the estimate." />
   <meta property="og:description" content="Talk through the job on-site. Get a priced, professional estimate your customer approves by text. Your prices — never AI guesses." />
   <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://talkestimate.com/assets/og/og-home-en.png" />
-  <meta name="twitter:title" content="TalkEstimate — Send the estimate before you leave the driveway" />
+  <meta name="twitter:title" content="TalkEstimate — Talk the job. Review the estimate." />
   <meta name="twitter:description" content="Talk through the job on-site. Get a priced, professional estimate your customer approves by text. Your prices — never AI guesses." />
   <style>
     :root {
@@ -72,6 +72,8 @@
     .hero .sub { font-size: 19px; color: var(--muted); margin-top: 18px; max-width: 520px; }
     .hero-ctas { margin-top: 28px; display: flex; gap: 12px; flex-wrap: wrap; }
     .hero-note { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    /* 2026-12-21 first screen (Carlos; Advisor 346): on phones the eyebrow hides; brand.css puts the sample right under the email box. */
+    @media (max-width: 720px) { .hero .eyebrow { display: none; } .hero .sub { font-size: 17px; } }
     .checks { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 15px; font-weight: 600; color: var(--ink); }
     .checks div::before { content: "✓ "; color: var(--green); font-weight: 800; }
 
@@ -287,8 +289,8 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="eyebrow">POWERED BY AI. PRICED BY YOU.</div>
-      <h1>Talk the job.<br>Send the estimate <em>before you leave the driveway.</em></h1>
-      <p class="sub">TalkEstimate turns your jobsite walkthrough into a priced, professional estimate your customer approves by text. Priced with <b>your</b> saved rates or your own amounts, never AI guesses.</p>
+      <h1>Talk the job.<br><em>Review the estimate.</em></h1>
+      <p class="sub">Record your walkthrough. When you stop, TalkEstimate lists the work and prices it with <b>your</b> saved rates or your own amounts, never AI guesses.</p>
       <form class="wl-hero" id="join-top" data-waitlist data-form-name="waitlist_hero" aria-label="Join the waitlist">
         <div class="wl-hero-status"><span class="cap">Coming to</span> <b>iPhone &amp; Android</b></div>
         <div class="wl-hero-row">
@@ -298,9 +300,8 @@
           <button type="submit" data-cta="hero_waitlist">Join the waitlist</button>
         </div>
         <fieldset class="wl-phone"><legend class="sr-only">Your phone</legend><span class="wl-phone-label" aria-hidden="true">Your phone</span><label><input type="radio" name="phone_type" value="iphone" /><span>iPhone</span></label><label><input type="radio" name="phone_type" value="android" /><span>Android</span></label><label><input type="radio" name="phone_type" value="both" /><span>Both</span></label></fieldset>
-        <ul class="wl-get" aria-label="What you get"><li>We email you when it opens. No spam.</li><li>Personal setup with your own rates.</li><li>Free printable estimate checklist, right away.</li></ul>
         <div class="wl-msg" role="status" aria-live="polite"></div>
-        <p class="wl-consent">By joining, you agree to our <a href="privacy.html">Privacy&nbsp;Policy</a>. No spam — we email you personally to get you set up.</p>
+        <p class="wl-consent">Free printable estimate checklist right away. We email you to set up your rates, and when it opens. No spam. By joining, you agree to our <a href="privacy.html">Privacy&nbsp;Policy</a>.</p>
       </form>
       <div class="hero-links"><a href="#demo" data-cta="hero_see_demo">See it in action ↓</a></div>
       <div class="price-strip" aria-label="Pricing when it opens">
@@ -322,7 +323,7 @@
       <figure class="proof">
         <div class="proof-tag">🎙 You, on the jobsite · 20 seconds</div>
         <blockquote class="proof-quote">“Master bedroom, twelve by fourteen, eight-foot ceilings. Two coats on the walls. Three nail pops to patch. And they want the closet door replaced. I’ll need to pick one up.”</blockquote>
-        <div class="proof-arrow"><span aria-hidden="true">↓</span> Priced from your saved rates</div>
+        <div class="proof-arrow"><span aria-hidden="true">↓</span> After you stop: priced from your saved rates</div>
         <div class="proof-li"><span>Interior Wall Painting (2 coats) · 416 sqft</span><b>$673.92</b></div>
         <div class="proof-li"><span>Drywall Patch (small) · 3</span><b>$100.80</b></div>
         <div class="proof-li"><span>Door Installation · 1</span><b>$120.00</b></div>

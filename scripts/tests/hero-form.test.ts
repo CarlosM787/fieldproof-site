@@ -28,8 +28,8 @@ for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
     assert(form.includes('<div class="wl-msg" role="status" aria-live="polite"></div>'));
     assert(form.includes('<label for="top-email" class="sr-only">'));
     assert(es
-      ? form.includes('Al unirte, aceptas nuestra <a href="privacy.html">Política de Privacidad</a>. Sin spam — te escribimos personalmente para configurarte.')
-      : form.includes('By joining, you agree to our <a href="privacy.html">Privacy&nbsp;Policy</a>. No spam — we email you personally to get you set up.'));
+      ? form.includes('<p class="wl-consent">Lista gratis para revisar tus estimados, al instante. Te escribimos para configurarte con tus tarifas, y cuando abra. Sin spam. Al unirte, aceptas nuestra <a href="privacy.html">Política de Privacidad</a>.</p>')
+      : form.includes('<p class="wl-consent">Free printable estimate checklist right away. We email you to set up your rates, and when it opens. No spam. By joining, you agree to our <a href="privacy.html">Privacy&nbsp;Policy</a>.</p>'));
   });
 
   Deno.test(`${page}: honest status line (not out yet), same button words as every other waitlist button`, () => {
@@ -59,10 +59,25 @@ Deno.test('phones: the compact hero rules exist so the button fits on screen 1 e
   assert(m.includes('.wl-hero-row { flex-direction: column;'), 'stacked email + button');
 });
 
-Deno.test('phone layout: promise, form, demo link, prices, then the proof card', () => {
+Deno.test('phone layout (2026-12-21): promise, form, then the proof card, then demo link and prices', () => {
   const m = CSS.slice(CSS.indexOf('@media (max-width: 860px) {'));
   const order = (sel: string) => Number(new RegExp(`${sel.replace(/[.]/g, '\\.')} \\{ order: (\\d+);`).exec(m)![1]);
-  const seq = ['.hero-copy .eyebrow', '.hero-copy h1', '.hero-copy .sub', '.hero-copy .wl-hero', '.hero-copy .hero-links', '.hero-copy .price-strip', '.proof-col', '.hero-copy .hero-note', '.hero-copy .checks'].map(order);
+  const seq = ['.hero-copy .eyebrow', '.hero-copy h1', '.hero-copy .sub', '.hero-copy .wl-hero', '.proof-col', '.hero-copy .hero-links', '.hero-copy .price-strip', '.hero-copy .hero-note', '.hero-copy .checks'].map(order);
   assertEquals(seq, [...seq].sort((a, b) => a - b));
   assertEquals(new Set(seq).size, seq.length);
 });
+
+// 2026-12-21 first screen (Carlos in Fieldproof: "I like the new website. Yeah, you can release it."; Advisor 346).
+for (const [page, es] of [['index.html', false], ['es.html', true]] as const) {
+  Deno.test(`${page}: first screen = honest headline, email box, then the sample, then everything else`, () => {
+    const html = read(page);
+    const hero = html.slice(html.indexOf('<header class="hero">'), html.indexOf('</header>', html.indexOf('<header class="hero">')));
+    assert(hero.includes(es ? '<h1>Habla el trabajo.<br><em>Revisa el estimado.</em></h1>' : '<h1>Talk the job.<br><em>Review the estimate.</em></h1>'));
+    assert(hero.includes(es ? 'Cuando paras, TalkEstimate lista el trabajo' : 'When you stop, TalkEstimate lists the work'), 'the real order: record, stop, list');
+    assert(!/before you leave the driveway|antes de irte de la casa|watch the estimate build/i.test(html), 'no speed or live-build claims');
+    const m = CSS.slice(CSS.indexOf('@media (max-width: 860px) {\n  .hero-grid { gap: 0; }'));
+    const ord = (sel: string) => Number((m.match(new RegExp(sel.replace(/[.]/g, '\\.') + ' \\{ order: (\\d+);')) ?? [])[1]);
+    assert(ord('.hero-copy .wl-hero') < ord('.proof-col') && ord('.proof-col') < ord('.hero-copy .hero-links') && ord('.proof-col') < ord('.hero-copy .price-strip'), 'phones: form, then sample, then the rest');
+    assert(hero.includes('$894.72') && hero.includes(es ? 'Cuando paras: con tus tarifas guardadas' : 'After you stop: priced from your saved rates'));
+  });
+}

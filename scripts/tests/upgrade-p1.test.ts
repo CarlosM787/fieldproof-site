@@ -146,13 +146,15 @@ Deno.test('phone choice reads iPhone, Android, Both / Ambos; a real Join button 
 
 // Option B (Carlos 12/14, 40_WHAT_YOU_GET_AND_WELCOME.md; Advisor 294 FIX 1): what you get, the checklist right away,
 // the unsubscribe page, and the privacy sentence.
-Deno.test('option B: three honest "what you get" lines under the hero pills, EN + ES', () => {
+// 2026-12-21 first screen (Carlos; Advisor 346): the three option-B promises now sit in ONE line under the hero button.
+Deno.test('option B: the same three honest promises, in one line under the hero button, EN + ES', () => {
   const en = read('index.html'), es = read('es.html');
-  assert(en.includes('<ul class="wl-get" aria-label="What you get"><li>We email you when it opens. No spam.</li><li>Personal setup with your own rates.</li><li>Free printable estimate checklist, right away.</li></ul>'));
-  assert(es.includes('<ul class="wl-get" aria-label="Lo que recibes"><li>Te avisamos por correo cuando abra. Sin spam.</li><li>Te configuramos con tus propias tarifas.</li><li>Lista gratis para revisar tus estimados, al instante.</li></ul>'));
+  const one = (h: string) => { const f = h.slice(h.indexOf('id="join-top"'), h.indexOf('</form>', h.indexOf('id="join-top"'))); return f.slice(f.indexOf('class="wl-consent"')); };
+  const e = one(en), s = one(es);
+  for (const p of ['Free printable estimate checklist right away.', 'We email you to set up your rates, and when it opens.', 'No spam.']) assert(e.includes(p), p);
+  for (const p of ['Lista gratis para revisar tus estimados, al instante.', 'Te escribimos para configurarte con tus tarifas, y cuando abra.', 'Sin spam.']) assert(s.includes(p), p);
   for (const h of [en, es]) {
-    assert(h.indexOf('class="wl-get"') > h.indexOf('id="join-top"') && h.indexOf('class="wl-get"') < h.indexOf('class="wl-consent"'), 'inside the hero form, after the button');
-    assertEquals(h.split('class="wl-get"').length, 2, 'hero only');
+    assert(!h.includes('class="wl-get"'), 'the old list is gone');
     assert(!/One email when it opens|Un correo cuando abra/.test(h), 'Advisor 294 FIX 1');
   }
 });
