@@ -26,9 +26,9 @@ function priced(card: string, li: string, total: string) {
 }
 
 for (const [page, quote, unpriced, cta, strip] of [
-  ['index.html', 'Master bedroom, twelve by fourteen', 'needs your hours', 'Join the waitlist',
+  ['index.html', 'Master bedroom walls, about four hundred sixteen square feet', 'needs your hours', 'Join the waitlist',
     ['<b>Free</b> $0', '<b>Starter</b> $20/mo', '<b>Pro</b> $35/mo <i>after launch</i>', '14-day free trial when it opens, no card']],
-  ['es.html', 'La recámara principal, doce por catorce', 'faltan tus horas', 'Únete a la lista de espera',
+  ['es.html', 'Las paredes de la habitación principal, unos cuatrocientos dieciséis pies cuadrados', 'faltan tus horas', 'Únete a la lista de espera',
     ['<b>Gratis</b> $0', '<b>Starter</b> $20/mes', '<b>Pro</b> $35/mes <i>después del lanzamiento</i>', 'Prueba gratis de 14 días cuando abra, sin tarjeta']],
 ] as const) {
   Deno.test(`${page}: the hero proof card is real text (not hidden), comes with its spoken words, and its math holds`, () => {

@@ -310,7 +310,7 @@ Deno.test('Spanish pages avoid Mexico-only words (recámara, troca, resanar/resa
     'es/guias/como-hacer-un-estimado.html', 'es/guias/estimado-en-ingles.html', 'es/herramientas/plantilla-de-estimado.html', 'es/herramientas/plantilla-orden-de-cambio.html',
     'es/herramientas/plantilla-de-factura.html', 'es/guias/errores-al-cotizar-mano-de-obra.html'];
   for (const p of es) assert(!/rec[aá]mara|\btroca|resan|zoclo|nom[aá]s\b/i.test(read(p)), p);
-  assert(read('es.html').includes('La habitación principal, doce por catorce'));
+  assert(read('es.html').includes('Las paredes de la habitación principal, unos cuatrocientos dieciséis pies cuadrados'));
   assert(read('es/guias/como-estimar-pintura.html').includes('una habitación de 12 × 11 pies'));
   // R3-F2 (Advisor pass 5): "parchar" (Caribbean/informal) -> "reparar", neutral in PR, Mexico and Arizona.
   for (const p of es) assert(!/parchar/i.test(read(p)), `${p} still says parchar`);
